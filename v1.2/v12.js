@@ -61,7 +61,7 @@ const V12=(()=>{
  }
  function move(dt){
    if(!car.inside)return false;
-   let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy[1],r=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy[0];
+   let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-(touch?0:joy[1]),r=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy[0];
    if(!car.engine&&Math.abs(f)>.1)tell('ENGINE OFF — press I to start',1);physics(dt,{forward:f,turn:r,brake:!!(keys.Space||touchRun||keys.ShiftLeft||keys.ShiftRight)});
    car.look=mix(car.look,0,Math.abs(car.speed)>.4?dt*2.1:0);
    player.x=car.x;player.z=car.z;player.yaw=car.yaw+car.look;return true;
@@ -163,7 +163,7 @@ const V12=(()=>{
  }
  function syncUI(){
    if(!$('vehicleHud'))return;let near=available&&Math.hypot(player.x-car.x,player.z-car.z)<3.7;
-   $('vehicleHud').style.display=car.inside?'block':'none';$('vehicleControls').style.display=car.inside?'flex':'none';$('enterCar').style.display=near||car.inside?'inline-flex':'none';$('enterCar').textContent=car.inside?'EXIT [E]':'ENTER [E]';
+   $('vehicleHud').style.display=car.inside?'block':'none';$('vehicleControls').style.display=car.inside?'flex':'none';$('enterCar').style.display=near||car.inside?'inline-flex':'none';$('enterCar').textContent=car.inside?(touch?'EXIT':'EXIT [E]'):(touch?'ENTER':'ENTER [E]');
    $('ignition').textContent=car.engine?'ENGINE ON':'ENGINE OFF';$('headlamps').textContent=car.lights?'LIGHTS ON':'LIGHTS OFF';$('sirenBtn').textContent=car.siren?'SIREN ON':'SIREN OFF';$('cameraBtn').textContent=car.cam?'CHASE CAM':'CABIN CAM';$('speed').textContent=String(Math.round(Math.abs(car.speed)*3.6)).padStart(2,'0');
    $('stealth').textContent=dark()?(car.known?'ENTRY WITNESSED':'DARK / QUIET'):car.inside?'EXPOSED BY SOUND OR LIGHT':'';
    $('vehiclePrompt').textContent=performance.now()<hintUntil?hintText:!car.inside&&near?'E  /  ENTER POLICE UNIT':car.inside&&dark()?'ENGINE + LIGHTS OFF  /  STAY STILL':'';

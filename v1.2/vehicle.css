@@ -11,3 +11,32 @@
 #enterCar{position:absolute;top:70%;left:50%;transform:translateX(-50%);align-items:center;justify-content:center}
 #vehicleControls button:hover,#enterCar:hover{background:#2a4654}
 @media(max-width:800px),(pointer:coarse){#vehicleHud{left:12px;bottom:205px;padding:8px;min-width:105px}#speed{font-size:29px}#vehicleControls{bottom:42px;max-width:75vw;gap:4px}#vehicleControls button,#enterCar{padding:6px 8px;font-size:10px;min-height:32px}#vehiclePrompt{top:57%;font-size:11px}#enterCar{top:63%}}
+
+/* Mobile layout: safe-area offsets, thumb controls, independent look zone. */
+#drivePedals,#hideStick{display:none}
+.touchmode #touch{z-index:2}
+.touchmode #stick{left:calc(env(safe-area-inset-left) + 28px);bottom:calc(env(safe-area-inset-bottom) + 48px);width:112px;height:112px}
+.touchmode #stick.invisible{opacity:0}
+.touchmode #run{right:calc(env(safe-area-inset-right) + 36px);bottom:calc(env(safe-area-inset-bottom) + 65px);width:64px;height:64px}
+.touchmode #hideStick{display:block;position:absolute;left:calc(env(safe-area-inset-left) + 28px);bottom:calc(env(safe-area-inset-bottom) + 12px);pointer-events:auto;padding:6px 10px;font-size:10px}
+.touchmode #buttons{top:calc(env(safe-area-inset-top) + 10px);bottom:auto;right:calc(env(safe-area-inset-right) + 12px);gap:5px}
+.touchmode #buttons button{min-height:36px;padding:8px;font-size:10px}
+.touchmode #mapbox{top:calc(env(safe-area-inset-top) + 56px);right:calc(env(safe-area-inset-right) + 14px)}
+.touchmode #map{width:94px;height:94px}
+.touchmode #top{left:calc(env(safe-area-inset-left) + 12px);top:calc(env(safe-area-inset-top) + 10px)}
+.touchmode #objective{left:calc(env(safe-area-inset-left) + 12px);top:calc(env(safe-area-inset-top) + 60px)}
+.touchmode #status{display:none}
+.touchmode #look{right:0;top:18%;width:58%;height:75%}
+.touchmode #run,.touchmode #stick,.touchmode #drivePedals,.touchmode #hideStick{z-index:2;touch-action:none}
+.touchmode #vehicleControls{bottom:calc(env(safe-area-inset-bottom) + 10px);max-width:52vw;gap:4px}
+.touchmode #vehicleControls button{min-height:36px}
+.touchmode #vehicleHud{left:calc(env(safe-area-inset-left) + 12px);bottom:auto;top:calc(env(safe-area-inset-top) + 98px);min-width:90px;padding:6px}
+.touchmode #enterCar{top:auto;bottom:calc(env(safe-area-inset-bottom) + 72px);min-height:44px}
+.touchmode #vehiclePrompt{top:51%}
+.touchmode #radio{bottom:calc(env(safe-area-inset-bottom) + 110px);max-width:58%;padding:6px 10px}
+.touchmode.driving #run{display:none}
+.touchmode.driving #drivePedals{display:flex;position:absolute;right:calc(env(safe-area-inset-right) + 28px);bottom:calc(env(safe-area-inset-bottom) + 48px);gap:10px;pointer-events:auto}
+#drivePedals button{width:60px;height:74px;padding:4px;font-size:22px;border-radius:12px;background:#152229aa;touch-action:none}
+#drivePedals small{display:block;font-size:10px;margin-top:4px}
+#drivePedals button:active,#run:active{background:#536e78}
+@media(pointer:coarse) and (orientation:portrait){.touchmode #buttons{top:auto;bottom:calc(env(safe-area-inset-bottom) + 4px);right:8px}.touchmode #stick,.touchmode #drivePedals{bottom:calc(env(safe-area-inset-bottom) + 85px)}.touchmode #run{bottom:calc(env(safe-area-inset-bottom) + 90px)}.touchmode #hideStick{bottom:calc(env(safe-area-inset-bottom) + 48px)}.touchmode #vehicleControls{bottom:calc(env(safe-area-inset-bottom) + 45px);max-width:90vw}.touchmode #mapbox{top:70px}.touchmode #vehicleHud{top:125px}}
