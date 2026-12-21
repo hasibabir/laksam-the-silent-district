@@ -1,0 +1,13 @@
+/* Vehicle overlay; original HUD remains unchanged. */
+#hud{z-index:3}
+#vehicleHud{position:absolute;left:24px;bottom:132px;padding:12px 16px;min-width:155px;background:#0a1018d9;border:1px solid #526d77;color:#dbeaf0;box-shadow:0 8px 30px #0008;font-variant-numeric:tabular-nums}
+#vehicleHud small{font-size:10px;letter-spacing:2px;color:#91bcc8}
+#speed{font-size:42px;font-weight:400;line-height:1.15}
+#vehicleHud span{font-size:10px;color:#a1b8bf}
+#stealth{font-size:10px;letter-spacing:1px;line-height:1.4;color:#d5bd8c;max-width:160px}
+#vehiclePrompt{position:absolute;left:50%;top:65%;transform:translateX(-50%);width:max-content;max-width:80vw;text-align:center;font-size:13px;letter-spacing:1px;color:#e1e7e6;text-shadow:0 2px 5px #000,0 0 8px #000}
+#vehicleControls{position:absolute;bottom:65px;left:50%;transform:translateX(-50%);justify-content:center;flex-wrap:wrap;gap:6px;width:max-content;max-width:70vw;pointer-events:auto}
+#vehicleControls button,#enterCar{padding:9px 12px;font-size:11px;letter-spacing:.6px;min-height:35px;pointer-events:auto;background:#14222ce8;border:1px solid #567783;color:#d9e6ea;touch-action:none}
+#enterCar{position:absolute;top:70%;left:50%;transform:translateX(-50%);align-items:center;justify-content:center}
+#vehicleControls button:hover,#enterCar:hover{background:#2a4654}
+@media(max-width:800px),(pointer:coarse){#vehicleHud{left:12px;bottom:205px;padding:8px;min-width:105px}#speed{font-size:29px}#vehicleControls{bottom:42px;max-width:75vw;gap:4px}#vehicleControls button,#enterCar{padding:6px 8px;font-size:10px;min-height:32px}#vehiclePrompt{top:57%;font-size:11px}#enterCar{top:63%}}
