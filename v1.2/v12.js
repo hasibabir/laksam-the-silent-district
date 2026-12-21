@@ -51,7 +51,7 @@ const V12=(()=>{
      if(input.brake)car.speed*=Math.exp(-h*10);
      else if(car.engine&&Math.abs(forward)>.05){if(car.speed*forward<-.15)car.speed+=Math.sign(forward)*7.2*h;else car.speed+=forward*(3.8-Math.min(2.5,Math.abs(car.speed)*.19))*h;}
      else car.speed*=Math.exp(-h*(car.engine?.47:1.15));
-     car.speed=clamp(car.speed,-3.2,cap);if(Math.abs(car.speed)<.035)car.speed=0;
+     car.speed=clamp(car.speed,-3.2,cap);if(Math.abs(car.speed)<.035&&(!car.engine||input.brake||Math.abs(forward)<=.05))car.speed=0;
      let yaw=car.yaw+car.speed/2.65*Math.tan(car.steer)*h, mid=(car.yaw+yaw)*.5;
      let x=car.x+Math.sin(mid)*car.speed*h,z=car.z-Math.cos(mid)*car.speed*h;
      if(clearPose(x,z,yaw)){car.x=x;car.z=z;car.yaw=wrap(yaw);car.spin=wrap(car.spin+car.speed*h/.39);}
@@ -62,7 +62,7 @@ const V12=(()=>{
  function move(dt){
    if(!car.inside)return false;
    let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy[1],r=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy[0];
-   physics(dt,{forward:f,turn:r,brake:!!(keys.Space||touchRun||keys.ShiftLeft||keys.ShiftRight)});
+   if(!car.engine&&Math.abs(f)>.1)tell('ENGINE OFF — press I to start',1);physics(dt,{forward:f,turn:r,brake:!!(keys.Space||touchRun||keys.ShiftLeft||keys.ShiftRight)});
    car.look=mix(car.look,0,Math.abs(car.speed)>.4?dt*2.1:0);
    player.x=car.x;player.z=car.z;player.yaw=car.yaw+car.look;return true;
  }
