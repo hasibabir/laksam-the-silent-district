@@ -2,7 +2,7 @@
 const V12=(()=>{
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), mix=(a,b,t)=>a+(b-a)*t, wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)), identity=()=>at(0,0,0);
  const car={x:0,z:0,yaw:0,speed:0,steer:0,spin:0,roll:0,lean:0,engine:false,lights:false,siren:false,inside:false,known:false,look:0,cam:0,impact:0};
- let parking=null, body=null, cabin=null, wheel=null, loaded=0, available=false, added=0, voice={}, voiceReady=false, nextBreath=0, nextNoise=0, motor=null, hintUntil=0, hintText='', lastUI=0;
+ let parking=null, body=null, cabin=null, glass=null, wheel=null, loaded=0, available=false, added=0, voice={}, voiceReady=false, nextBreath=0, nextNoise=0, motor=null, hintUntil=0, hintText='', lastUI=0;
  const buttons=['enterCar','ignition','headlamps','sirenBtn','cameraBtn','brakeBtn'];
  const point=(x,z,yaw,u,v)=>[x+Math.cos(yaw)*u-Math.sin(yaw)*v,z+Math.sin(yaw)*u+Math.cos(yaw)*v];
  function clearPose(x,z,yaw){
@@ -131,6 +131,7 @@ const V12=(()=>{
    torusXY(.38,1.13,-.57,.20,.024,'182224');part(.38,1.115,-.58,.30,.034,.04,'283438');part(.38,1.06,-.58,.035,.16,.04,'283438');
    part(0,.78,-.45,.10,.26,.10,'344145');part(0,1.00,-.45,.10,.09,.10,'253437');
  }
+ function glassMesh(){face([-.78,.97,-1.29],[.78,.97,-1.29],[.68,1.69,-.72],[-.68,1.69,-.72],'648c91',32);for(let s of [-1,1])face([s*.78,1,-1.28],[s*.78,1,1.49],[s*.68,1.69,1.14],[s*.68,1.69,-.72],'648c91',32);}
  function wheelMesh(){material=30;let rings=[[-.15,.27],[-.145,.36],[-.10,.39],[.10,.39],[.145,.36],[.15,.27]],p=(r,j)=>[r[0],Math.cos(j*PI/16)*r[1],Math.sin(j*PI/16)*r[1]];for(let i=1;i<rings.length;i++)for(let j=0;j<32;j++)quad(p(rings[i-1],j),p(rings[i-1],j+1),p(rings[i],j+1),p(rings[i],j),rgb(i===3?'20272a':'293034'));for(let s of [-1,1])for(let j=0;j<32;j++)tri([s*.151,0,0],p([s*.151,.265],j),p([s*.151,.265],j+1),rgb(j%6<2?'98a3a3':'4d5b60'));material=0;}
  function bindWorld(b){gl.bindBuffer(gl.ARRAY_BUFFER,b);for(const [name,size,off] of [['aPos',3,0],['aNorm',3,3],['aCol',3,6],['aLight',3,9],['aEmit',1,12],['aMat',1,13]]){let l=gl.getAttribLocation(program,name);if(l<0)continue;gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,56,off*4);}}
  function drawMesh(m,model){bindWorld(m.b);gl.uniformMatrix4fv(uni.uModel,false,model);gl.drawArrays(gl.TRIANGLES,0,m.n);}
@@ -140,6 +141,7 @@ const V12=(()=>{
    if(cam.inside)drawMesh(cabin,m);else{drawMesh(body,m);for(let s of [-1,1])for(let v of [-1.38,1.35]){let pivot=mul(root,at(s*.82,.39,v)),steering=v<0?ay(-car.steer):identity();drawMesh(wheel,mul(pivot,mul(steering,ax(-car.spin))));}}
    gl.uniformMatrix4fv(uni.uModel,false,identity());bindWorld(buf);
  }
+ function drawGlass(cam){if(!cam.inside||!glass)return;gl.useProgram(program);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);drawMesh(glass,mul(mul(at(car.x,.01,car.z),ay(-car.yaw)),mul(az(car.roll),ax(car.lean))));gl.depthMask(true);gl.disable(gl.BLEND);gl.uniformMatrix4fv(uni.uModel,false,identity());bindWorld(buf);}
  function uniforms(){gl.uniformMatrix4fv(uni.uModel,false,identity());gl.uniform4f(uni.uVehicleLight,car.x,car.z,car.yaw,available&&car.lights?1:0);gl.uniform1f(uni.uSiren,available&&car.siren?1:0);gl.uniform1f(uni.uDetail,loaded===4?1:0);}
  function loadTexture(unit,name,normal){let tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(normal?[128,128,255,255]:[132,132,132,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);let img=new Image();img.onload=()=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);if(img.width>0&&!(img.width&(img.width-1))&&!(img.height&(img.height-1))){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);}loaded++;};img.onerror=()=>console.warn('Optional detail texture missing: '+name);img.src='assets/v12/'+name;}
  function initVoice(){if(voiceReady||!audio)return;voiceReady=true;if(typeof fetch!=='function')return;for(let k of ['shriek','breathing'])fetch('assets/v12/'+k+'.ogg').then(r=>{if(!r.ok)throw Error('audio HTTP '+r.status);return r.arrayBuffer();}).then(b=>audio.decodeAudioData(b)).then(b=>voice[k]=b).catch(()=>{});}
@@ -170,7 +172,7 @@ const V12=(()=>{
  }
  function mapCar(el){if(!available)return;let ctx=el.getContext('2d'),w=el.width,h=el.height,x,z;if(el.id==='map'){let dx=car.x-player.x,dz=car.z-player.z,c=Math.cos(player.yaw),s=Math.sin(player.yaw),scale=w/132;x=w/2+(dx*c+dz*s)*scale;z=h/2+(-dx*s+dz*c)*scale;if(Math.hypot(x-w/2,z-h/2)>w/2-12||car.inside)return;}else{x=car.x/S*w/W;z=car.z/S*h/H;}ctx.save();ctx.fillStyle='#75b8cd';ctx.strokeStyle='#0d2227';ctx.lineWidth=2;ctx.beginPath();ctx.rect(x-4,z-3,8,6);ctx.fill();ctx.stroke();ctx.restore();}
  function setup(){
-   parking=chooseParking();available=!!parking;if(parking){Object.assign(car,parking);body=mesh(exterior);cabin=mesh(cockpit);wheel=mesh(wheelMesh);bindWorld(buf);}
+   parking=chooseParking();available=!!parking;if(parking){Object.assign(car,parking);body=mesh(exterior);cabin=mesh(cockpit);glass=mesh(glassMesh);wheel=mesh(wheelMesh);bindWorld(buf);}
    const names=['uRoadColor','uRoadNormal','uConcreteColor','uConcreteNormal'];gl.useProgram(program);for(let i=0;i<4;i++)gl.uniform1i(uni[names[i]],i+2);for(let [i,n] of ['asphalt_diff.jpg','asphalt_normal.jpg','concrete_diff.jpg','concrete_normal.jpg'].entries())loadTexture(i+2,n,i%2===1);
    document.addEventListener('keydown',e=>{if(!e.repeat&&['KeyE','KeyI','KeyL','KeyB','KeyC'].includes(e.code))control(e.code.slice(-1));});
    for(let [id,k] of [['enterCar','E'],['ignition','I'],['headlamps','L'],['sirenBtn','B'],['cameraBtn','C']])$(id).onclick=()=>control(k);
@@ -178,5 +180,5 @@ const V12=(()=>{
    resetVehicle();if(!available)tell('No safe parking position found',5);
  }
  function tick(dt){hearing(dt);audioTick(dt);let now=performance.now();if(now-lastUI>100){lastUI=now;syncUI();}}
- return {car,buildScenery,setup,resetVehicle,interact,control,lookAround,move,physics,clearPose,walkBlocked,contains,visualExposure,attackRange,camera,draw,uniforms,scream,tick,mapCar,dark,syncUI,get state(){return {...car,available,parking,detailTextures:loaded,newScenery:added,recordedSounds:Object.keys(voice),bodyVertices:body?.n||0};}};
+ return {car,buildScenery,setup,resetVehicle,interact,control,lookAround,move,physics,clearPose,walkBlocked,contains,visualExposure,attackRange,camera,draw,drawGlass,uniforms,scream,tick,mapCar,dark,syncUI,get state(){return {...car,available,parking,detailTextures:loaded,newScenery:added,recordedSounds:Object.keys(voice),bodyVertices:body?.n||0};}};
 })();

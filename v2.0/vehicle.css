@@ -73,3 +73,5 @@ button svg{width:24px;height:24px;display:block;pointer-events:none;margin:auto}
 @media(pointer:coarse) and (orientation:portrait){.touchmode #runToggle{bottom:calc(env(safe-area-inset-bottom) + 40px)}.touchmode #weaponHud{bottom:calc(env(safe-area-inset-bottom) + 100px)}}
 
 .touchmode #missionPrompt{max-width:62vw;top:54%}.touchmode #missionInteract{top:62%}.touchmode #weaponHud{z-index:3}.touchmode #runToggle{touch-action:none; -webkit-touch-callout:none}
+
+#hitMarker{position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%) rotate(45deg);border:3px solid #b4e1b6;opacity:0;pointer-events:none;z-index:4}
