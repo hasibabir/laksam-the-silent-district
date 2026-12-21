@@ -47,11 +47,11 @@ const V12=(()=>{
    let n=Math.max(1,Math.ceil(dt/.015)),h=dt/n;for(let i=0;i<n;i++){
      const forward=clamp(input.forward,-1,1), turn=clamp(input.turn,-1,1);
      car.steer=mix(car.steer,turn*.51,Math.min(1,h*5.5));let rd=roadDist(car.x/S,car.z/S);
-     const cap=rd<.5?11.1:rd<4?6.5:3.8,old=car.speed;
+     const cap=touch?Math.min(5.5,rd<.5?11.1:rd<4?6.5:3.8):rd<.5?11.1:rd<4?6.5:3.8,old=car.speed;
      if(input.brake)car.speed*=Math.exp(-h*10);
      else if(car.engine&&Math.abs(forward)>.05){if(car.speed*forward<-.15)car.speed+=Math.sign(forward)*7.2*h;else car.speed+=forward*(3.8-Math.min(2.5,Math.abs(car.speed)*.19))*h;}
      else car.speed*=Math.exp(-h*(car.engine?.47:1.15));
-     car.speed=clamp(car.speed,-3.2,cap);if(Math.abs(car.speed)<.035&&(!car.engine||input.brake||Math.abs(forward)<=.05))car.speed=0;
+     car.speed=clamp(car.speed,touch?-2:-3.2,cap);if(Math.abs(car.speed)<.035&&(!car.engine||input.brake||Math.abs(forward)<=.05))car.speed=0;
      let yaw=car.yaw+car.speed/2.65*Math.tan(car.steer)*h, mid=(car.yaw+yaw)*.5;
      let x=car.x+Math.sin(mid)*car.speed*h,z=car.z-Math.cos(mid)*car.speed*h;
      if(clearPose(x,z,yaw)){car.x=x;car.z=z;car.yaw=wrap(yaw);car.spin=wrap(car.spin+car.speed*h/.39);}
@@ -61,7 +61,7 @@ const V12=(()=>{
  }
  function move(dt){
    if(!car.inside)return false;
-   let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-(touch?0:joy[1]),r=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy[0];
+   let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-(touch?0:joy[1]),r=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+(touch?0:joy[0]);
    if(!car.engine&&Math.abs(f)>.1)tell('ENGINE OFF — press I to start',1);physics(dt,{forward:f,turn:r,brake:!!(keys.Space||touchRun||keys.ShiftLeft||keys.ShiftRight)});
    car.look=mix(car.look,0,Math.abs(car.speed)>.4?dt*2.1:0);
    player.x=car.x;player.z=car.z;player.yaw=car.yaw+car.look;return true;
@@ -163,8 +163,8 @@ const V12=(()=>{
  }
  function syncUI(){
    if(!$('vehicleHud'))return;let near=available&&Math.hypot(player.x-car.x,player.z-car.z)<3.7;
-   $('vehicleHud').style.display=car.inside?'block':'none';$('vehicleControls').style.display=car.inside?'flex':'none';$('enterCar').style.display=near||car.inside?'inline-flex':'none';$('enterCar').textContent=car.inside?(touch?'EXIT':'EXIT [E]'):(touch?'ENTER':'ENTER [E]');
-   $('ignition').textContent=car.engine?'ENGINE ON':'ENGINE OFF';$('headlamps').textContent=car.lights?'LIGHTS ON':'LIGHTS OFF';$('sirenBtn').textContent=car.siren?'SIREN ON':'SIREN OFF';$('cameraBtn').textContent=car.cam?'CHASE CAM':'CABIN CAM';$('speed').textContent=String(Math.round(Math.abs(car.speed)*3.6)).padStart(2,'0');
+   $('vehicleHud').style.display=car.inside?'block':'none';$('vehicleControls').style.display=car.inside?'flex':'none';$('enterCar').style.display=near||car.inside?'inline-flex':'none';$('enterCar').setAttribute('aria-label',car.inside?(touch?'EXIT':'EXIT [E]'):(touch?'ENTER':'ENTER [E]'));
+   $('ignition').setAttribute('aria-label',car.engine?'ENGINE ON':'ENGINE OFF');$('headlamps').setAttribute('aria-label',car.lights?'LIGHTS ON':'LIGHTS OFF');$('sirenBtn').setAttribute('aria-label',car.siren?'SIREN ON':'SIREN OFF');$('cameraBtn').setAttribute('aria-label',car.cam?'CHASE CAM':'CABIN CAM');$('speed').textContent=String(Math.round(Math.abs(car.speed)*3.6)).padStart(2,'0');
    $('stealth').textContent=dark()?(car.known?'ENTRY WITNESSED':'DARK / QUIET'):car.inside?'EXPOSED BY SOUND OR LIGHT':'';
    $('vehiclePrompt').textContent=performance.now()<hintUntil?hintText:!car.inside&&near?'E  /  ENTER POLICE UNIT':car.inside&&dark()?'ENGINE + LIGHTS OFF  /  STAY STILL':'';
  }

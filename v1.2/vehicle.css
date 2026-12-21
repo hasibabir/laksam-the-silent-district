@@ -40,3 +40,20 @@
 #drivePedals small{display:block;font-size:10px;margin-top:4px}
 #drivePedals button:active,#run:active{background:#536e78}
 @media(pointer:coarse) and (orientation:portrait){.touchmode #buttons{top:auto;bottom:calc(env(safe-area-inset-bottom) + 4px);right:8px}.touchmode #stick,.touchmode #drivePedals{bottom:calc(env(safe-area-inset-bottom) + 85px)}.touchmode #run{bottom:calc(env(safe-area-inset-bottom) + 90px)}.touchmode #hideStick{bottom:calc(env(safe-area-inset-bottom) + 48px)}.touchmode #vehicleControls{bottom:calc(env(safe-area-inset-bottom) + 45px);max-width:90vw}.touchmode #mapbox{top:70px}.touchmode #vehicleHud{top:125px}}
+
+/* V1.2.3: icon-only touch surfaces and dedicated steering. */
+html,body,button,#touch,#hud,*{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
+button,button *{-webkit-user-drag:none;touch-action:none}
+button svg{width:24px;height:24px;display:block;pointer-events:none;margin:auto}
+#steering{display:none}
+.touchmode.driving #stick,.touchmode.driving #hideStick{display:none!important}
+.touchmode.driving #steering{display:flex;position:absolute;left:calc(env(safe-area-inset-left) + 28px);bottom:calc(env(safe-area-inset-bottom) + 48px);gap:12px;pointer-events:auto;z-index:3}
+.touchmode #steering button,.touchmode #drivePedals button{width:66px;height:66px;border-radius:50%;padding:0;background:#12222bbd;border:1px solid #a4b8c4aa;box-shadow:inset 0 0 0 4px #ffffff0b}
+.touchmode #drivePedals button{height:78px;border-radius:16px}
+.touchmode #steering button svg,.touchmode #drivePedals button svg{width:32px;height:32px}
+.touchmode button.pressed{background:#64838f!important;transform:scale(.96)}
+.touchmode #buttons button,.touchmode #vehicleControls button,.touchmode #hideStick,.touchmode #enterCar{width:44px;height:44px;padding:0;border-radius:50%}
+.touchmode #vehicleControls{max-width:none;flex-wrap:nowrap}
+.touchmode #enterCar{transform:translateX(-50%)}
+.touchmode #hideStick{bottom:calc(env(safe-area-inset-bottom) + 4px);width:38px;height:38px}
+@media(pointer:coarse) and (orientation:portrait){.touchmode.driving #steering{bottom:calc(env(safe-area-inset-bottom) + 85px)}.touchmode #hideStick{bottom:calc(env(safe-area-inset-bottom) + 40px)}}
