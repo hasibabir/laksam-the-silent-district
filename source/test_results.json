@@ -1,0 +1,119 @@
+{
+  "initial": {
+    "x": 130.07999999999998,
+    "z": 48.04,
+    "buildings": 335,
+    "trees": 573,
+    "gates": 10,
+    "civilianCars": 0,
+    "policeCars": 10,
+    "addedBuildings": 130,
+    "addedTrees": 278,
+    "streetProps": 331,
+    "vertices": 1540527,
+    "grassClumps": 4015,
+    "grassBlades": 26618,
+    "drawnVertices": 0,
+    "materialAtlases": 2,
+    "alien": {
+      "x": 0,
+      "z": 0,
+      "state": "hidden",
+      "enabled": false,
+      "vertices": 104682
+    },
+    "signs": 7,
+    "utilityPoles": 80,
+    "detailProps": 98,
+    "fog": "HIGH",
+    "sound": true,
+    "audioState": null,
+    "active": false,
+    "big": false,
+    "story": {
+      "stage": "briefing",
+      "power": 1,
+      "dead": false
+    },
+    "station": {
+      "x": 271,
+      "z": 98,
+      "w": 12,
+      "d": 8
+    },
+    "crash": {
+      "x": 511,
+      "z": 654
+    },
+    "evidence": {
+      "x": 555,
+      "z": 654
+    }
+  },
+  "stationExit": true,
+  "stationPath": 7,
+  "crashPath": 185,
+  "blackout": true,
+  "alienSpawn": [
+    263.03999999999996,
+    274.08
+  ],
+  "states": [
+    "patrolling",
+    "detecting",
+    "crawling"
+  ],
+  "death": true,
+  "restart": true,
+  "after": {
+    "x": 130.07999999999998,
+    "z": 48.04,
+    "buildings": 335,
+    "trees": 573,
+    "gates": 10,
+    "civilianCars": 0,
+    "policeCars": 10,
+    "addedBuildings": 130,
+    "addedTrees": 278,
+    "streetProps": 331,
+    "vertices": 1540527,
+    "grassClumps": 4015,
+    "grassBlades": 26618,
+    "drawnVertices": 104502,
+    "materialAtlases": 2,
+    "alien": {
+      "x": 266.33370451478,
+      "z": 313.0934841844734,
+      "state": "hidden",
+      "enabled": false,
+      "vertices": 104682
+    },
+    "signs": 7,
+    "utilityPoles": 80,
+    "detailProps": 98,
+    "fog": "HIGH",
+    "sound": true,
+    "audioState": null,
+    "active": false,
+    "big": false,
+    "story": {
+      "stage": "briefing",
+      "power": 1,
+      "dead": false
+    },
+    "station": {
+      "x": 271,
+      "z": 98,
+      "w": 12,
+      "d": 8
+    },
+    "crash": {
+      "x": 511,
+      "z": 654
+    },
+    "evidence": {
+      "x": 555,
+      "z": 654
+    }
+  }
+}

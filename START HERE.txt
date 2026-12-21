@@ -1,0 +1,11 @@
+LAKSAM: THE SILENT DISTRICT / VERSION 1.1 — THE HUNT
+
+Extract the ZIP and open index.html in a WebGL-enabled browser. Keep game.css and game.js next to index.html. For GitHub Pages, upload the extracted project contents to the repository root and enable Pages for the main branch. No installation or build required.
+
+CONTROLS
+WASD / arrows: move. Mouse: look. Shift: sprint. F: flashlight. M: full map. H: fog. V: sound. R: restart shift. Esc: pause. Touch controls supported.
+
+ENCOUNTER
+Follow the original crash investigation. After the blackout, listen for a distant scream. The alien will emerge somewhere out of sight. It must see you to engage. Sprint, use corners and buildings to break its view; it cannot track you indefinitely and must stop to recover. Dedicated hiding interiors, guns and scanner are not yet included.
+
+See README.md for details and testing limitations. The creature sound is synthesized and actual in-browser audio and animation quality still need playtesting.
