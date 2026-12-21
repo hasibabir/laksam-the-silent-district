@@ -1,0 +1,75 @@
+/* Vehicle overlay; original HUD remains unchanged. */
+#hud{z-index:3}
+#vehicleHud{position:absolute;left:24px;bottom:132px;padding:12px 16px;min-width:155px;background:#0a1018d9;border:1px solid #526d77;color:#dbeaf0;box-shadow:0 8px 30px #0008;font-variant-numeric:tabular-nums}
+#vehicleHud small{font-size:10px;letter-spacing:2px;color:#91bcc8}
+#speed{font-size:42px;font-weight:400;line-height:1.15}
+#vehicleHud span{font-size:10px;color:#a1b8bf}
+#stealth{font-size:10px;letter-spacing:1px;line-height:1.4;color:#d5bd8c;max-width:160px}
+#vehiclePrompt{position:absolute;left:50%;top:65%;transform:translateX(-50%);width:max-content;max-width:80vw;text-align:center;font-size:13px;letter-spacing:1px;color:#e1e7e6;text-shadow:0 2px 5px #000,0 0 8px #000}
+#vehicleControls{position:absolute;bottom:65px;left:50%;transform:translateX(-50%);justify-content:center;flex-wrap:wrap;gap:6px;width:max-content;max-width:70vw;pointer-events:auto}
+#vehicleControls button,#enterCar{padding:9px 12px;font-size:11px;letter-spacing:.6px;min-height:35px;pointer-events:auto;background:#14222ce8;border:1px solid #567783;color:#d9e6ea;touch-action:none}
+#enterCar{position:absolute;top:70%;left:50%;transform:translateX(-50%);align-items:center;justify-content:center}
+#vehicleControls button:hover,#enterCar:hover{background:#2a4654}
+@media(max-width:800px),(pointer:coarse){#vehicleHud{left:12px;bottom:205px;padding:8px;min-width:105px}#speed{font-size:29px}#vehicleControls{bottom:42px;max-width:75vw;gap:4px}#vehicleControls button,#enterCar{padding:6px 8px;font-size:10px;min-height:32px}#vehiclePrompt{top:57%;font-size:11px}#enterCar{top:63%}}
+
+/* Mobile layout: safe-area offsets, thumb controls, independent look zone. */
+#drivePedals,#hideStick{display:none}
+.touchmode #touch{z-index:2}
+.touchmode #stick{left:calc(env(safe-area-inset-left) + 28px);bottom:calc(env(safe-area-inset-bottom) + 48px);width:112px;height:112px}
+.touchmode #stick.invisible{opacity:0}
+.touchmode #run{right:calc(env(safe-area-inset-right) + 36px);bottom:calc(env(safe-area-inset-bottom) + 65px);width:64px;height:64px}
+.touchmode #hideStick{display:block;position:absolute;left:calc(env(safe-area-inset-left) + 28px);bottom:calc(env(safe-area-inset-bottom) + 12px);pointer-events:auto;padding:6px 10px;font-size:10px}
+.touchmode #buttons{top:calc(env(safe-area-inset-top) + 10px);bottom:auto;right:calc(env(safe-area-inset-right) + 12px);gap:5px}
+.touchmode #buttons button{min-height:36px;padding:8px;font-size:10px}
+.touchmode #mapbox{top:calc(env(safe-area-inset-top) + 56px);right:calc(env(safe-area-inset-right) + 14px)}
+.touchmode #map{width:94px;height:94px}
+.touchmode #top{left:calc(env(safe-area-inset-left) + 12px);top:calc(env(safe-area-inset-top) + 10px)}
+.touchmode #objective{left:calc(env(safe-area-inset-left) + 12px);top:calc(env(safe-area-inset-top) + 60px)}
+.touchmode #status{display:none}
+.touchmode #look{right:0;top:18%;width:58%;height:75%}
+.touchmode #run,.touchmode #stick,.touchmode #drivePedals,.touchmode #hideStick{z-index:2;touch-action:none}
+.touchmode #vehicleControls{bottom:calc(env(safe-area-inset-bottom) + 10px);max-width:52vw;gap:4px}
+.touchmode #vehicleControls button{min-height:36px}
+.touchmode #vehicleHud{left:calc(env(safe-area-inset-left) + 12px);bottom:auto;top:calc(env(safe-area-inset-top) + 98px);min-width:90px;padding:6px}
+.touchmode #enterCar{top:auto;bottom:calc(env(safe-area-inset-bottom) + 72px);min-height:44px}
+.touchmode #vehiclePrompt{top:51%}
+.touchmode #radio{bottom:calc(env(safe-area-inset-bottom) + 110px);max-width:58%;padding:6px 10px}
+.touchmode.driving #run{display:none}
+.touchmode.driving #drivePedals{display:flex;position:absolute;right:calc(env(safe-area-inset-right) + 28px);bottom:calc(env(safe-area-inset-bottom) + 48px);gap:10px;pointer-events:auto}
+#drivePedals button{width:60px;height:74px;padding:4px;font-size:22px;border-radius:12px;background:#152229aa;touch-action:none}
+#drivePedals small{display:block;font-size:10px;margin-top:4px}
+#drivePedals button:active,#run:active{background:#536e78}
+@media(pointer:coarse) and (orientation:portrait){.touchmode #buttons{top:auto;bottom:calc(env(safe-area-inset-bottom) + 4px);right:8px}.touchmode #stick,.touchmode #drivePedals{bottom:calc(env(safe-area-inset-bottom) + 85px)}.touchmode #run{bottom:calc(env(safe-area-inset-bottom) + 90px)}.touchmode #hideStick{bottom:calc(env(safe-area-inset-bottom) + 48px)}.touchmode #vehicleControls{bottom:calc(env(safe-area-inset-bottom) + 45px);max-width:90vw}.touchmode #mapbox{top:70px}.touchmode #vehicleHud{top:125px}}
+
+/* V1.2.3: icon-only touch surfaces and dedicated steering. */
+html,body,button,#touch,#hud,*{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
+button,button *{-webkit-user-drag:none;touch-action:none}
+button svg{width:24px;height:24px;display:block;pointer-events:none;margin:auto}
+#steering{display:none}
+.touchmode.driving #stick,.touchmode.driving #hideStick{display:none!important}
+.touchmode.driving #steering{display:flex;position:absolute;left:calc(env(safe-area-inset-left) + 28px);bottom:calc(env(safe-area-inset-bottom) + 48px);gap:12px;pointer-events:auto;z-index:3}
+.touchmode #steering button,.touchmode #drivePedals button{width:66px;height:66px;border-radius:50%;padding:0;background:#12222bbd;border:1px solid #a4b8c4aa;box-shadow:inset 0 0 0 4px #ffffff0b}
+.touchmode #drivePedals button{height:78px;border-radius:16px}
+.touchmode #steering button svg,.touchmode #drivePedals button svg{width:32px;height:32px}
+.touchmode button.pressed{background:#64838f!important;transform:scale(.96)}
+.touchmode #buttons button,.touchmode #vehicleControls button,.touchmode #hideStick,.touchmode #enterCar{width:44px;height:44px;padding:0;border-radius:50%}
+.touchmode #vehicleControls{max-width:none;flex-wrap:nowrap}
+.touchmode #enterCar{transform:translateX(-50%)}
+.touchmode #hideStick{bottom:calc(env(safe-area-inset-bottom) + 4px);width:38px;height:38px}
+@media(pointer:coarse) and (orientation:portrait){.touchmode.driving #steering{bottom:calc(env(safe-area-inset-bottom) + 85px)}.touchmode #hideStick{bottom:calc(env(safe-area-inset-bottom) + 40px)}}
+
+/* V2.0 chapter HUD */
+#runToggle{display:none} .touchmode #runToggle{display:block;position:absolute;left:calc(env(safe-area-inset-left) + 78px);bottom:calc(env(safe-area-inset-bottom) + 3px);width:43px;height:43px;border-radius:50%;padding:0;pointer-events:auto;z-index:3}
+.touchmode #runToggle[aria-pressed="true"]{background:#507861;border-color:#a5e8b4;box-shadow:0 0 12px #79d8a777}
+.touchmode.driving #runToggle{display:none}
+#missionPrompt{position:absolute;top:58%;left:50%;transform:translateX(-50%);font-size:12px;color:#c4e4ca;letter-spacing:1px;text-align:center}
+#missionInteract{position:absolute;top:64%;left:50%;transform:translateX(-50%);width:50px;height:50px;border-radius:50%;padding:0;pointer-events:auto}
+#weaponHud{position:absolute;right:24px;bottom:80px;gap:7px;align-items:center;pointer-events:auto}
+#weaponHud button{width:54px;height:54px;border-radius:50%;padding:0}#ammo{font-size:13px;font-variant-numeric:tabular-nums;min-width:58px;text-align:center}
+#gunView{position:absolute;right:28%;bottom:-8px;width:min(25vw,180px);height:auto;pointer-events:none;z-index:1;transition:transform .09s}
+.touchmode #weaponHud{right:calc(env(safe-area-inset-right) + 32px);bottom:calc(env(safe-area-inset-bottom) + 65px)}
+.touchmode #weaponHud #fireBtn{width:68px;height:68px}
+.touchmode #gunView{right:25%;width:min(23vw,160px)}
+@media(pointer:coarse) and (orientation:portrait){.touchmode #runToggle{bottom:calc(env(safe-area-inset-bottom) + 40px)}.touchmode #weaponHud{bottom:calc(env(safe-area-inset-bottom) + 100px)}}
+
+.touchmode #missionPrompt{max-width:62vw;top:54%}.touchmode #missionInteract{top:62%}.touchmode #weaponHud{z-index:3}.touchmode #runToggle{touch-action:none; -webkit-touch-callout:none}
