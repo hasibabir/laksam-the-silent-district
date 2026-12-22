@@ -1,7 +1,7 @@
 /* V1.2: vehicle, atmosphere, and stealth. No external runtime dependencies. */
 const V12=(()=>{
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), mix=(a,b,t)=>a+(b-a)*t, wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)), identity=()=>at(0,0,0);
- const car={x:0,z:0,yaw:0,speed:0,steer:0,spin:0,roll:0,lean:0,engine:false,lights:false,siren:false,inside:false,known:false,look:0,cam:0,impact:0};
+ const car={fuel:65,x:0,z:0,yaw:0,speed:0,steer:0,spin:0,roll:0,lean:0,engine:false,lights:false,siren:false,inside:false,known:false,look:0,cam:0,impact:0};
  let parking=null, body=null, cabin=null, glass=null, wheel=null, loaded=0, available=false, added=0, voice={}, voiceReady=false, nextBreath=0, nextNoise=0, motor=null, hintUntil=0, hintText='', lastUI=0;
  const buttons=['enterCar','ignition','headlamps','sirenBtn','cameraBtn','brakeBtn'];
  const point=(x,z,yaw,u,v)=>[x+Math.cos(yaw)*u-Math.sin(yaw)*v,z+Math.sin(yaw)*u+Math.cos(yaw)*v];
@@ -18,7 +18,7 @@ const V12=(()=>{
    return null;
  }
  function tell(s,sec=2.6){hintText=s;hintUntil=performance.now()+sec*1000;}
- function resetVehicle(){if(parking)Object.assign(car,parking);Object.assign(car,{speed:0,steer:0,spin:0,roll:0,lean:0,engine:false,lights:false,siren:false,inside:false,known:false,look:0,cam:0,impact:0});nextNoise=0;nextBreath=0;hintUntil=0;syncUI();}
+ function resetVehicle(){if(parking)Object.assign(car,parking);Object.assign(car,{fuel:65,speed:0,steer:0,spin:0,roll:0,lean:0,engine:false,lights:false,siren:false,inside:false,known:false,look:0,cam:0,impact:0});nextNoise=0;nextBreath=0;hintUntil=0;syncUI();}
  function dark(){return car.inside&&!car.engine&&!car.lights&&!car.siren&&Math.abs(car.speed)<.12;}
  function witnessed(){
    if(!alien.enabled)return false;let dx=player.x-alien.x,dz=player.z-alien.z,d=Math.hypot(dx,dz);
@@ -35,8 +35,8 @@ const V12=(()=>{
    if(Math.hypot(player.x-car.x,player.z-car.z)>3.7||!clearLine(player.x,player.z,car.x,car.z)){tell('Approach the police vehicle');return;}
    car.known=!!witnessed();car.inside=true;car.look=0;car.cam=0;player.x=car.x;player.z=car.z;player.yaw=car.yaw;player.pitch=0;flash=false;$('light').textContent='LIGHT OFF';$('meter').textContent='FLASHLIGHT OFF';keys={};joy=[0,0];tell(car.known?'It may have seen you enter':'Press I to start the engine');syncUI();
  }
- function control(k){if(!active||big||story.dead)return;if(k==='E'){interact();return;}if(!car.inside)return;
-   if(k==='I'){car.engine=!car.engine;tell(car.engine?'Engine running':'Engine stopped');}
+ function control(k){if(!active||big||story.dead||V20.cinematic)return;if(k==='E'){if(!V20.wantsInteract)interact();return;}if(!car.inside)return;
+   if(k==='I'){if(car.fuel<=0){tell('Fuel empty. Find the fuel depot.');return;}car.engine=!car.engine;tell(car.engine?'Engine running':'Engine stopped');}
    if(k==='L'){car.lights=!car.lights;tell(car.lights?'Headlamps on':'Headlamps off');}
    if(k==='B'){car.siren=!car.siren;tell(car.siren?'Siren on: audible across the district':'Siren off');}
    if(k==='C'){car.cam=1-car.cam;car.look=0;player.pitch=0;}
@@ -45,7 +45,7 @@ const V12=(()=>{
  function lookAround(dx,dy){car.look=clamp(car.look+dx*.0025,-1.25,1.25);player.pitch=clamp(player.pitch-dy*.0025,-.48,.55);player.yaw=car.yaw+car.look;}
  function physics(dt,input){
    let n=Math.max(1,Math.ceil(dt/.015)),h=dt/n;for(let i=0;i<n;i++){
-     const forward=clamp(input.forward,-1,1), turn=clamp(input.turn,-1,1);
+     const forward=clamp(input.forward,-1,1), turn=clamp(input.turn,-1,1);if(car.engine){car.fuel=Math.max(0,car.fuel-h*(.005+Math.abs(forward)*.045));if(car.fuel===0)car.engine=false;}
      car.steer=mix(car.steer,turn*.51,Math.min(1,h*5.5));let rd=roadDist(car.x/S,car.z/S);
      const cap=touch?Math.min(5.5,rd<.5?11.1:rd<4?6.5:3.8):rd<.5?11.1:rd<4?6.5:3.8,old=car.speed;
      if(input.brake)car.speed*=Math.exp(-h*10);
@@ -166,7 +166,7 @@ const V12=(()=>{
  function syncUI(){
    if(!$('vehicleHud'))return;let near=available&&Math.hypot(player.x-car.x,player.z-car.z)<3.7;
    $('vehicleHud').style.display=car.inside?'block':'none';$('vehicleControls').style.display=car.inside?'flex':'none';$('enterCar').style.display=near||car.inside?'inline-flex':'none';$('enterCar').setAttribute('aria-label',car.inside?(touch?'EXIT':'EXIT [E]'):(touch?'ENTER':'ENTER [E]'));
-   $('ignition').setAttribute('aria-label',car.engine?'ENGINE ON':'ENGINE OFF');$('headlamps').setAttribute('aria-label',car.lights?'LIGHTS ON':'LIGHTS OFF');$('sirenBtn').setAttribute('aria-label',car.siren?'SIREN ON':'SIREN OFF');$('cameraBtn').setAttribute('aria-label',car.cam?'CHASE CAM':'CABIN CAM');$('speed').textContent=String(Math.round(Math.abs(car.speed)*3.6)).padStart(2,'0');
+   $('ignition').setAttribute('aria-label',car.engine?'ENGINE ON':'ENGINE OFF');$('headlamps').setAttribute('aria-label',car.lights?'LIGHTS ON':'LIGHTS OFF');$('sirenBtn').setAttribute('aria-label',car.siren?'SIREN ON':'SIREN OFF');$('cameraBtn').setAttribute('aria-label',car.cam?'CHASE CAM':'CABIN CAM');$('speed').textContent=String(Math.round(Math.abs(car.speed)*3.6)).padStart(2,'0');$('fuelLevel').textContent='FUEL '+Math.round(car.fuel)+'%';
    $('stealth').textContent=dark()?(car.known?'ENTRY WITNESSED':'DARK / QUIET'):car.inside?'EXPOSED BY SOUND OR LIGHT':'';
    $('vehiclePrompt').textContent=performance.now()<hintUntil?hintText:!car.inside&&near?'E  /  ENTER POLICE UNIT':car.inside&&dark()?'ENGINE + LIGHTS OFF  /  STAY STILL':'';
  }
