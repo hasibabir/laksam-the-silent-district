@@ -136,9 +136,10 @@ const V12=(()=>{
  function bindWorld(b){gl.bindBuffer(gl.ARRAY_BUFFER,b);for(const [name,size,off] of [['aPos',3,0],['aNorm',3,3],['aCol',3,6],['aLight',3,9],['aEmit',1,12],['aMat',1,13]]){let l=gl.getAttribLocation(program,name);if(l<0)continue;gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,56,off*4);}}
  function drawMesh(m,model){bindWorld(m.b);gl.uniformMatrix4fv(uni.uModel,false,model);gl.drawArrays(gl.TRIANGLES,0,m.n);}
  function draw(cam){
-   if(!available||Math.hypot(car.x-cam.x,car.z-cam.z)>115)return;
+   if(!available||!body)return;
    let root=mul(at(car.x,.01,car.z),ay(-car.yaw)),m=mul(root,mul(az(car.roll),ax(car.lean)));
-   if(cam.inside)drawMesh(cabin,m);else{drawMesh(body,m);for(let s of [-1,1])for(let v of [-1.38,1.35]){let pivot=mul(root,at(s*.82,.39,v)),steering=v<0?ay(-car.steer):identity();drawMesh(wheel,mul(pivot,mul(steering,ax(-car.spin))));}}
+   if(cam.inside)drawMesh(cabin,m);else if(Math.hypot(car.x-cam.x,car.z-cam.z)<115){drawMesh(body,m);for(let s of [-1,1])for(let v of [-1.38,1.35]){let pivot=mul(root,at(s*.82,.39,v)),steering=v<0?ay(-car.steer):identity();drawMesh(wheel,mul(pivot,mul(steering,ax(-car.spin))));}}
+   for(const v of V20.backupVehicles()){if(Math.hypot(v.x-cam.x,v.z-cam.z)>130)continue;let m=mul(at(v.x,.01,v.z),ay(-v.yaw));drawMesh(body,m);for(let side of [-1,1])for(let offset of [-1.38,1.35])drawMesh(wheel,mul(m,mul(at(side*.82,.39,offset),ax(-v.spin))));}
    gl.uniformMatrix4fv(uni.uModel,false,identity());bindWorld(buf);
  }
  function drawGlass(cam){if(!cam.inside||!glass)return;gl.useProgram(program);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);drawMesh(glass,mul(mul(at(car.x,.01,car.z),ay(-car.yaw)),mul(az(car.roll),ax(car.lean))));gl.depthMask(true);gl.disable(gl.BLEND);gl.uniformMatrix4fv(uni.uModel,false,identity());bindWorld(buf);}
