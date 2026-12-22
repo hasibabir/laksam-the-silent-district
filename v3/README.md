@@ -1,27 +1,26 @@
-# Laksam: The Silent District | V3 foundation alpha
+# Laksam: The Silent District | V3 alpha 2
 
-This branch preserves the complete V2.1.2 tree. The independent Babylon.js prototype is in `v3/`. Do not delete or replace the V2 scripts or original assets. Main remains the live version.
+Development is isolated in `babylon-v3`. The complete V2.1.2 tree is retained. V3 entry is `v3/index.html`; main is unchanged.
 
-## Run
-Download or clone this branch, start a static HTTP server at the repository root (for example `python -m http.server 8000`), then open `http://localhost:8000/v3/`. Internet is required for the Babylon.js experimental CDN. No separate public preview deployment is configured by this commit.
+## Launch
+Download or clone this branch, start a static server at the repository root (for example `python -m http.server 8000`), then open `http://localhost:8000/v3/`. Babylon.js is loaded from its public CDN. A separate live preview is not configured; the GitHub source page is not a playable deployment.
 
-## Creative direction
-Player: Bangladesh police officer, Unit 01. Enemy: extraterrestrial humanoid hunter. Structure: open Laksam district with chapter objectives. Tone: grounded police emergency horror. Intended ending: rescue/extraction followed by a possible sequel cliffhanger.
+## Controls
+WASD walk/drive, mouse or touch drag look, Shift sprint, E interact/enter/exit, F flashlight, Q/click fire, R timed reload, 1/2 weapon, C camera (first/third person or car view), I ignition, L headlights, B siren, Space brake, V audio. Touch buttons provide the equivalent actions.
 
-## Implemented foundation
-- Original road centerlines, ponds and building footprints extracted from V2, not a substitute city layout. Roads widened by 55% with minimum width 5.8 world units; roadside clearance filtering and rotated building footprints.
-- Five accessible landmark interiors (station, hospital, grocery, fuel station, emergency shelter), varied facades, reused original texture-atlas tiles and normal maps.
-- Police-inspired procedural NPCs in teal/grey uniforms; backup squad appears at the late mission stage. Uploaded photographic face assets are not yet applied; these are not final character models.
-- First-person controls, basic touch controls, flashlight, driveable police car, tinted windows, minimap, service pistol and unlockable pulse disruptor.
-- Mission chain, radio text/available original audio and browser speech fallback, alien patrol/investigation/pursuit/vehicle inspection states and grid pathfinding, hit response, reload, health/death.
-- Extraction and cliffhanger are narrative milestones, not full cinematic or survivor-escort simulations.
+## Current systems
+- Original Laksam roads/ponds/footprints, wider roads, collision-safe building placement, five enterable landmarks, repeated original albedo and normal texture tiles, static geometry batching.
+- Procedural articulated human bodies and Bangladesh police-inspired uniforms. Three user-supplied faces are cropped into a compact photo atlas and mapped onto curved head geometry. Not production-quality rigged character models.
+- Police vehicle with lights, siren, ignition, two camera modes and revised spawn clearance.
+- Eight narrative stages, two actual following/boarding survivors, rescue-gated extraction, backup officers, cliffhanger.
+- Alien long-finger silhouette, eyes, pursuit, noise investigation, A* grid routing, safe spawn, stuck detection, vehicle inspection and cooldown.
+- Timed weapon reload, hit feedback, muzzle flash, browser speech fallback and synthesized audio.
 
-## Checks
-JavaScript syntax compiled successfully. Geometry-only checks found all five entrance paths clear and all six mission destinations connected in the sampled pedestrian grid. These checks do not establish full 3D rendering, vehicle handling, audio playback, mobile performance or AI reliability. No full browser/device playtest has been completed.
+## Verification
+All source files passed JavaScript syntax checks. Earlier geometry checks found clear landmark entrances and connected mission destinations. Alpha 2 logic test with Babylon rendering mocked passed 13/13 assertions: station/crash progression, clear alien spawn, rescue-stage advancement, rescue gating/completion, vehicle spawn clearance, entering vehicle, ignition toggle, forward travel, ignition off, exit vehicle, and reload completion. This test moved the actual game logic car 3.36 world units in one simulated second. It does NOT verify WebGL rendering, actual audio, full survivor navigation, real-device performance or visual quality.
 
-## Next milestones
-1. Browser and mobile performance profiling, actual asset and lighting comparison against V2, car route and hunter obstacle playtests.
-2. Rigged, anatomically improved character and creature meshes; apply user-supplied face assets with appropriate UVs, animations and material work.
-3. Better car model, working siren and ignition, headlights, audio and animations; improve building detail and furnishings.
-4. Survivor escort, backup arrival sequence, additional special equipment and fully playable rescue/escape ending.
-5. Evaluate Havok and pinned/self-hosted Babylon dependencies; configure separate preview deployment without replacing main's Pages site.
+## Pending
+- Actual browser/phone playtesting; refine materials, shadows, models, character animation, environmental details.
+- Higher resolution face assets/UV refinement, polished realistic car and alien models, better audio.
+- Havok physics evaluation (currently custom collision and grid navigation).
+- Separate public preview deployment that does not replace existing V2.
