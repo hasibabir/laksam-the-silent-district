@@ -131,7 +131,7 @@ const V12=(()=>{
    torusXY(.38,1.13,-.57,.20,.024,'182224');part(.38,1.115,-.58,.30,.034,.04,'283438');part(.38,1.06,-.58,.035,.16,.04,'283438');
    part(0,.78,-.45,.10,.26,.10,'344145');part(0,1.00,-.45,.10,.09,.10,'253437');
  }
- function glassMesh(){face([-.78,.97,-1.29],[.78,.97,-1.29],[.68,1.69,-.72],[-.68,1.69,-.72],'648c91',32);for(let s of [-1,1])face([s*.78,1,-1.28],[s*.78,1,1.49],[s*.68,1.69,1.14],[s*.68,1.69,-.72],'648c91',32);}
+ function glassMesh(){face([-.78,.97,-1.29],[.78,.97,-1.29],[.68,1.69,-.72],[-.68,1.69,-.72],'46636b',32);for(let s of [-1,1])face([s*.78,1,-1.28],[s*.78,1,1.49],[s*.68,1.69,1.14],[s*.68,1.69,-.72],'46636b',32);}
  function wheelMesh(){material=30;let rings=[[-.15,.27],[-.145,.36],[-.10,.39],[.10,.39],[.145,.36],[.15,.27]],p=(r,j)=>[r[0],Math.cos(j*PI/16)*r[1],Math.sin(j*PI/16)*r[1]];for(let i=1;i<rings.length;i++)for(let j=0;j<32;j++)quad(p(rings[i-1],j),p(rings[i-1],j+1),p(rings[i],j+1),p(rings[i],j),rgb(i===3?'20272a':'293034'));for(let s of [-1,1])for(let j=0;j<32;j++)tri([s*.151,0,0],p([s*.151,.265],j),p([s*.151,.265],j+1),rgb(j%6<2?'98a3a3':'4d5b60'));material=0;}
  function bindWorld(b){gl.bindBuffer(gl.ARRAY_BUFFER,b);for(const [name,size,off] of [['aPos',3,0],['aNorm',3,3],['aCol',3,6],['aLight',3,9],['aEmit',1,12],['aMat',1,13]]){let l=gl.getAttribLocation(program,name);if(l<0)continue;gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,56,off*4);}}
  function drawMesh(m,model){bindWorld(m.b);gl.uniformMatrix4fv(uni.uModel,false,model);gl.drawArrays(gl.TRIANGLES,0,m.n);}
@@ -158,8 +158,8 @@ const V12=(()=>{
  function impactSound(speed){if(!audio||!sound||audio.state!=='running')return;try{burst(master,audio.currentTime,.26,130,Math.min(.12,speed*.018),'lowpass');}catch(e){}}
  function audioTick(dt){
    if(!audio||!master||audio.state!=='running')return;initVoice();if(!motor){let g=audio.createGain(),filter=audio.createBiquadFilter();g.gain.value=0;filter.type='lowpass';filter.frequency.value=160;filter.connect(g);g.connect(master);let a=audio.createOscillator(),b=audio.createOscillator();a.type='triangle';b.type='sine';a.frequency.value=34;b.frequency.value=67;a.connect(filter);b.connect(filter);a.start();b.start();let sg=audio.createGain(),s=audio.createOscillator();sg.gain.value=0;s.type='sine';s.connect(sg);sg.connect(master);s.start();motor={g,filter,a,b,sg,s};}
-   let t=audio.currentTime,d=Math.hypot(player.x-car.x,player.z-car.z),audible=active&&!big&&!story.dead&&sound,volume=car.inside?.075:.047*Math.exp(-d/18),rpm=31+Math.abs(car.speed)*6;
-   motor.g.gain.setTargetAtTime(audible&&car.engine?volume:0,t,.14);motor.a.frequency.setTargetAtTime(rpm,t,.12);motor.b.frequency.setTargetAtTime(rpm*2.04,t,.12);motor.filter.frequency.setTargetAtTime(150+Math.abs(car.speed)*24,t,.16);
+   let t=audio.currentTime,d=Math.hypot(player.x-car.x,player.z-car.z),audible=active&&!big&&!story.dead&&sound,volume=car.inside?.095:.055*Math.exp(-d/18),rpm=34+Math.abs(car.speed)*8;
+   motor.g.gain.setTargetAtTime(audible&&car.engine?volume:0,t,.14);motor.a.frequency.setTargetAtTime(rpm,t,.12);motor.b.frequency.setTargetAtTime(rpm*2.04,t,.12);motor.filter.frequency.setTargetAtTime(180+Math.abs(car.speed)*35,t,.16);
    motor.sg.gain.setTargetAtTime(audible&&car.siren?(car.inside?.033:.065)*Math.exp(-d/45):0,t,.11);motor.s.frequency.setTargetAtTime(620+260*Math.sin(t*2.6),t,.12);
    if(!audible||!alien.enabled)return;nextBreath-=dt;if(nextBreath<=0){nextBreath=7+Math.random()*12;let q=Math.hypot(alien.x-player.x,alien.z-player.z);if(q<40&&!spatialSample('breathing',alien.x,alien.z,false)){try{burst(master,t,1.25,360,.055*Math.exp(-q/28),'bandpass');}catch(_){}}}
  }
