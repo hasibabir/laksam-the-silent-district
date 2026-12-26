@@ -239,7 +239,7 @@ function buildHideBuildings(){
  missionSign(name,X,3.13,Z-4.91,10);footprints.push([X/S,Z/S,12/S,9/S,0,isHospital?6.7:3.6]);landmarks.push([name,X/S,Z/S]);hideBuildings.push({name,x:X,z:Z});
  }
 }
-buildHideBuildings();missionSign('EMERGENCY RELAY',V20.state.shelter.x,2.94,V20.state.shelter.z-4.48,8);const landingPlot=missionPlots.find(p=>p.name==='LANDING ZONE');const landing={x:landingPlot.x*S,z:landingPlot.z*S};storyBox(landing.x,.015,landing.z,18,.1,18,'535957',11);for(const u of [-1,1]){storyBox(landing.x+u*2,.12,landing.z,.35,.02,5,'dbd6ac',0,0,.3);for(const v of [-1,1])storyBox(landing.x+u*7,.12,landing.z+v*7,.45,.25,.45,'e3b56b',0,0,1);}storyBox(landing.x,.12,landing.z,4,.02,.35,'dbd6ac',0,0,.3);landmarks.push(['LANDING ZONE',landingPlot.x,landingPlot.z]);
+buildHideBuildings();const relayPlot=missionPlots.find(p=>p.name==='EMERGENCY RELAY');missionSign('EMERGENCY RELAY',relayPlot.x*S,2.94,relayPlot.z*S-4.48,8);const landingPlot=missionPlots.find(p=>p.name==='LANDING ZONE');const landing={x:landingPlot.x*S,z:landingPlot.z*S};storyBox(landing.x,.015,landing.z,18,.1,18,'535957',11);for(const u of [-1,1]){storyBox(landing.x+u*2,.12,landing.z,.35,.02,5,'dbd6ac',0,0,.3);for(const v of [-1,1])storyBox(landing.x+u*7,.12,landing.z+v*7,.45,.25,.45,'e3b56b',0,0,1);}storyBox(landing.x,.12,landing.z,4,.02,.35,'dbd6ac',0,0,.3);landmarks.push(['LANDING ZONE',landingPlot.x,landingPlot.z]);
 function inHideBuilding(x,z){return hideBuildings.some(b=>Math.abs(x-b.x)<5.5&&Math.abs(z-b.z)<3.9);}
 
 // GPU renderer, no external libraries or network required.
