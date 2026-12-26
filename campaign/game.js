@@ -92,7 +92,7 @@ for(const [x,z,w,d] of satelliteRoofs)infill(x,z,w,d,rr(-.2,.2));
 // Small homes and sheds in plausible gaps, concentrated beside the mapped streets.
 for(let i=0;i<1800&&addedBuildings<130;i++){let x=rr(18,W-18),z=rr(18,H-18),rd=roadDist(x,z);if(rd<4||rd>52)continue;infill(x,z,rr(11,26),rr(10,25),rr(-.27,.27));}
 function lushTree(x,z,r){if(reserved(x,z,5)||roadDist(x,z)<6+r*.65/S)return;let X=x*S,Z=z*S,h=r*rr(1.7,2.5);material=6;cyl(X,0,Z,r*.12,h,C.trunk,7,r*.07);material=7;let c=pick([rgb('3e603c'),rgb('4b704a'),rgb('55704a'),rgb('385b42')]);for(let j=0;j<5;j++){let a=j*2.4,rad=j===0?0:r*.52;blob(X+Math.cos(a)*rad,h+rr(-.35,.7),Z+Math.sin(a)*rad,r*rr(.62,.86),r*rr(.57,.95),r*rr(.62,.9),c.map(v=>v*rr(.88,1.12)));}obstacle(x,z,.65/S,.65/S);trees.push([x,z,r/S]);material=0;addedTrees++;}
-function propClear(x,z,pad){return x>12&&z>12&&x<W-12&&z<H-12&&clear(x,z,Math.max(pad,7))&&!coll.some(q=>Math.hypot(x*S-q.x,z*S-q.z)<Math.hypot(q.w,q.d)+pad*S);}
+function propClear(x,z,pad){return x>12&&z>12&&x<W-12&&z<H-12&&clear(x,z,Math.max(pad,10))&&!coll.some(q=>Math.hypot(x*S-q.x,z*S-q.z)<Math.hypot(q.w,q.d)+pad*S);}
 // Street-edge vegetation and compounds, without obstructing the carriageway.
 for(const [name,w,p] of roads)for(let i=1;i<p.length;i++){let A=p[i-1],B=p[i],dx=B[0]-A[0],dz=B[1]-A[1],l=Math.hypot(dx,dz),a=Math.atan2(dz,dx);for(let j=10;j<l-6;j+=rr(10,19)){for(let side of [-1,1]){let off=w/2+rr(9,15),x=A[0]+dx*j/l-Math.sin(a)*side*off,z=A[1]+dz*j/l+Math.cos(a)*side*off;if(!propClear(x,z,2.5))continue;if(rand()<.52&&trees.every(t=>Math.hypot(x-t[0],z-t[1])>9)){lushTree(x,z,rr(1.7,3.1));continue;}let X=x*S,Z=z*S,k=rand();if(k<.30){material=2;box(X,0,Z,rr(1.5,3.2),rr(.7,1.3),.22,rgb('928577'),a);obstacle(x,z,3.1/S,.35/S,a);}else if(k<.53){material=5;cyl(X,0,Z,.32,.86,rgb('626c58'),10,.29);cyl(X,.83,Z,.35,.10,C.metal,10);obstacle(x,z,.7/S,.7/S);}else if(k<.77){material=6;box(X,0,Z,.85,.58,.67,rgb('7e674a'),a);box(X,.58,Z,.7,.40,.57,rgb('8a7657'),a+.13);obstacle(x,z,.9/S,.75/S,a);}else{material=7;bush(x,z,rr(.65,1.2));}material=0;streetProps++;}}}
 
@@ -150,7 +150,7 @@ storyBox(sx,3.06,sz-4.22,6.1,.25,.24,'314954',5);material=0;missionSign('POLICE 
 function desk(x,z,a=0){storyBox(x,.76,z,2.35,.13,.94,'685b49',13,a);for(let u of [-.95,.95])for(let v of [-.33,.33])storyBox(x+u,.10,z+v,.09,.66,.09,'4c5453',5,a);obstacle(x/S,z/S,2.35/S,.94/S,a);}
 desk(sx-3.6,sz+1.5);desk(sx+3.6,sz+.7);
 // Imported furniture at both workstations and along the station walls.
-for(const [x,z] of [[-3.6,1.5],[3.6,.7]]){propModel('monitor',sx+x,.89,sz+z+.18,.62,.49,.33,0);propModel('keyboard',sx+x,.89,sz+z-.30,.45,.075,.18,0);propModel('radio',sx+x-.75,.89,sz+z+.1,.38,.25,.24,0);propModel('chair',sx+x,.10,sz+z-1.08,.62,.91,.63,PI);obstacle((sx+x)/S,(sz+z-1.08)/S,.62/S,.63/S);for(let i=0;i<3;i++)storyBox(sx+x+.65,.89+i*.023,sz+z-.10,.34,.019,.24,'c7c2a3',13);}
+for(const [x,z] of [[-3.6,1.5],[3.6,.7]]){propModel('monitor',sx+x,.89,sz+z+.18,.62,.49,.33,0);storyBox(sx+x,1.02,sz+z-.005,.49,.26,.016,'253e43',0,0,.40);for(let n=0;n<5;n++)storyBox(sx+x-.12+n%2*.045,1.06+n*.037,sz+z-.016,.19+n%3*.05,.012,.008,'78bba8',0,0,.7);propModel('keyboard',sx+x,.89,sz+z-.30,.45,.075,.18,0);propModel('radio',sx+x-.75,.89,sz+z+.1,.38,.25,.24,0);propModel('chair',sx+x,.10,sz+z-1.08,.62,.91,.63,PI);obstacle((sx+x)/S,(sz+z-1.08)/S,.62/S,.63/S);for(let i=0;i<3;i++)storyBox(sx+x+.65,.89+i*.023,sz+z-.10,.34,.019,.24,'c7c2a3',13);}
 for(let i=0;i<3;i++){propModel('cabinet',sx-4.6+i*.93,.10,sz+3.45,.87,2.07,.57,PI);obstacle((sx-4.6+i*.93)/S,(sz+3.45)/S,.87/S,.57/S);}
 propModel('bench',sx+4.65,.10,sz+3.35,1.65,.72,.63,0);obstacle((sx+4.65)/S,(sz+3.35)/S,1.65/S,.63/S);
 storyBox(sx,.12,sz+3.27,2.55,.86,.94,'67746b',13);obstacle(sx/S,(sz+3.27)/S,2.55/S,.94/S);
@@ -217,7 +217,7 @@ function buildHideBuildings(){
   b(-1.32,3.34,0,9.36,.16,9,'bfc6bd',11);b(4.68,3.34,3.55,2.64,.16,1.9,'bfc6bd',11);
   for(let i=0;i<16;i++){let z=-3.25+(i+.5)*5.9/16;b(4.68,.12,z,2.2,(i+1)*3.38/16,5.9/16+.012,'a2ada8',11);}
   for(let i=0;i<8;i++){let z=-3.1+i*.8,y=.25+(z+3.25)/5.9*3.38;b(3.53,y,z,.07,.95,.07,'7c9190',5);b(5.83,y,z,.07,.95,.07,'7c9190',5);}
-  missionSign('UPSTAIRS',X+4.65,2.25,Z-3.33,2.1);b(3.30,3.5,-.5,.10,.88,6.0,'819694',5);b(3.30,4.35,-.5,.15,.10,6,'bcc8c1',5);
+  b(4.65,2.21,-3.30,2.13,.66,.11,'385253',5);missionSign('UPSTAIRS',X+4.65,2.26,Z-3.37,2.0);b(3.30,3.5,-.5,.10,.88,6.0,'819694',5);b(3.30,4.35,-.5,.15,.10,6,'bcc8c1',5);
   for(let z of [-2.8,0,2.7]){bed(-4,3.51,z);upperColl.push({x:X-4,z:Z+z,w:1.22,d:.62});}
   bed(.9,3.51,2.8);upperColl.push({x:X+.9,z:Z+2.8,w:1.22,d:.62});
   model('cabinet',-1.0,3.51,-3.7,1.8,1.8,.55,PI);upperColl.push({x:X-1,z:Z-3.7,w:1,d:.35});
