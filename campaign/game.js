@@ -196,9 +196,9 @@ function propModel(key,x,y,z,w,h,d,a=0,tint=[1,1,1]){
 function dispatchMonitor(x,y,z,w,h,d,a=0){
  propModel('monitor',x,y,z,w,h,d,a,[.65,.69,.71]);
  const co=Math.cos(a),si=Math.sin(a);
- const point=(u,v)=>{let X=(u-.5)*.966*w,Y=(.189+.786*v)*h,Z=(.156-.313*v)*d+.003;return [x+X*co-Z*si,y+Y,z+X*si+Z*co];};
+ let screenLayer=0;const point=(u,v)=>{let X=(u-.5)*.966*w,Y=(.189+.786*v)*h,Z=(.156-.313*v)*d+.003+screenLayer*.00045;return [x+X*co-Z*si,y+Y,z+X*si+Z*co];};
  const norm=[-si,.313*d/(.786*h),co],n=norm.map(v=>v/Math.hypot(...norm));
- function rect(u,v,W,H,col,e){material=35;emit=e;quad(point(u,v),point(u+W,v),point(u+W,v+H),point(u,v+H),rgb(col),n);emit=0;material=0;}
+ function rect(u,v,W,H,col,e){screenLayer++;material=35;emit=e;quad(point(u,v),point(u+W,v),point(u+W,v+H),point(u,v+H),rgb(col),n);emit=0;material=0;}
  rect(.012,.015,.976,.97,'142c32',.30);
  rect(.045,.82,.91,.12,'284c53',.42);rect(.075,.861,.24,.036,'9bc9be',.65);
  rect(.045,.09,.39,.69,'1e383d',.24);rect(.48,.09,.47,.69,'203e42',.28);
