@@ -1,0 +1,2 @@
+# Imported world assets
+Kenney Mini Market and Furniture kits (CC0): https://kenney.nl/assets/mini-market and https://kenney.nl/assets/furniture-kit. GLB source mirror: https://github.com/shorepine/kenney/tree/main/3d. Original geometry converted to indexed vertex arrays; original Mini Market palette is included. Models: freezers-standing, display-fruit, display-bread, shelf-boxes, cash-register, shopping-basket, chairDesk, computerScreen, computerKeyboard, bookcaseClosed, bench, bathroomSink, radio.
