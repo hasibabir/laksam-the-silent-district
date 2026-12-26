@@ -150,8 +150,16 @@ storyBox(sx,3.06,sz-4.22,6.1,.25,.24,'314954',5);material=0;missionSign('POLICE 
 function desk(x,z,a=0){storyBox(x,.76,z,2.35,.13,.94,'685b49',13,a);for(let u of [-.95,.95])for(let v of [-.33,.33])storyBox(x+u,.10,z+v,.09,.66,.09,'4c5453',5,a);obstacle(x/S,z/S,2.35/S,.94/S,a);}
 desk(sx-3.6,sz+1.5);desk(sx+3.6,sz+.7);
 // Imported furniture at both workstations and along the station walls.
-for(const [x,z] of [[-3.6,1.5],[3.6,.7]]){propModel('monitor',sx+x,.89,sz+z+.18,.62,.49,.33,0);storyBox(sx+x,1.02,sz+z-.005,.49,.26,.016,'253e43',0,0,.40);for(let n=0;n<5;n++)storyBox(sx+x-.12+n%2*.045,1.06+n*.037,sz+z-.016,.19+n%3*.05,.012,.008,'78bba8',0,0,.7);propModel('keyboard',sx+x,.89,sz+z-.30,.45,.075,.18,0);propModel('radio',sx+x-.75,.89,sz+z+.1,.38,.25,.24,0);propModel('chair',sx+x,.10,sz+z-1.08,.62,.91,.63,PI);obstacle((sx+x)/S,(sz+z-1.08)/S,.62/S,.63/S);for(let i=0;i<3;i++)storyBox(sx+x+.65,.89+i*.023,sz+z-.10,.34,.019,.24,'c7c2a3',13);}
-for(let i=0;i<3;i++){propModel('cabinet',sx-4.6+i*.93,.10,sz+3.45,.87,2.07,.57,PI);obstacle((sx-4.6+i*.93)/S,(sz+3.45)/S,.87/S,.57/S);}
+for(const [x,z] of [[-3.6,1.5],[3.6,.7]]){
+ const X=sx+x,Z=sz+z;
+ dispatchMonitor(X,.89,Z+.18,.62,.49,.33,PI);
+ propModel('keyboard',X,.89,Z-.40,.45,.075,.18,PI);
+ propModel('radio',X-.75,.89,Z+.1,.38,.25,.24,PI,[.55,.65,.65]);
+ propModel('chair',X,.10,Z-.94,.62,.91,.63,0,[.45,.62,.67]);
+ obstacle(X/S,(Z-.94)/S,.62/S,.63/S);
+ for(let i=0;i<3;i++)storyBox(X+.65,.89+i*.023,Z-.10,.34,.019,.24,'c7c2a3',13);
+}
+for(let i=0;i<3;i++){propModel('cabinet',sx-4.6+i*.93,.10,sz+3.45,.87,2.07,.57,PI,[.65,.74,.79]);obstacle((sx-4.6+i*.93)/S,(sz+3.45)/S,.87/S,.57/S);}
 propModel('bench',sx+4.65,.10,sz+3.35,1.65,.72,.63,0);obstacle((sx+4.65)/S,(sz+3.35)/S,1.65/S,.63/S);
 storyBox(sx,.12,sz+3.27,2.55,.86,.94,'67746b',13);obstacle(sx/S,(sz+3.27)/S,2.55/S,.94/S);
 for(let i=0;i<4;i++)storyBox(sx-1.0+i*.56,.98,sz+3.27,.43,.24,.48,i%2?'727d6b':'8a755d',13);
@@ -183,6 +191,21 @@ function propModel(key,x,y,z,w,h,d,a=0,tint=[1,1,1]){
  const parts=MARKET_PROPS[key]||FURNITURE_PROPS[key];if(!parts)return;
  const co=Math.cos(a),si=Math.sin(a);for(const p of parts){material=p.t?34:35;for(const i of p.i){let k=i*8,u=p.v[k]*w,v=p.v[k+2]*d,nx=p.v[k+3]/w,ny=p.v[k+4]/h,nz=p.v[k+5]/d,nl=Math.hypot(nx,ny,nz)||1;V(x+u*co-v*si,y+p.v[k+1]*h,z+u*si+v*co,[(nx*co-nz*si)/nl,ny/nl,(nx*si+nz*co)/nl],p.c.map((c,j)=>c*tint[j]));if(p.t){verts[verts.length-5]=p.v[k+6];verts[verts.length-4]=p.v[k+7];}}}material=0;
 }
+// The imported screen is a tilted plane. Draw its content in model space,
+ // just above that plane, so it follows the monitor instead of floating behind it.
+function dispatchMonitor(x,y,z,w,h,d,a=0){
+ propModel('monitor',x,y,z,w,h,d,a,[.65,.69,.71]);
+ const co=Math.cos(a),si=Math.sin(a);
+ const point=(u,v)=>{let X=(u-.5)*.966*w,Y=(.189+.786*v)*h,Z=(.156-.313*v)*d+.003;return [x+X*co-Z*si,y+Y,z+X*si+Z*co];};
+ const norm=[-si,.313*d/(.786*h),co],n=norm.map(v=>v/Math.hypot(...norm));
+ function rect(u,v,W,H,col,e){material=35;emit=e;quad(point(u,v),point(u+W,v),point(u+W,v+H),point(u,v+H),rgb(col),n);emit=0;material=0;}
+ rect(.012,.015,.976,.97,'142c32',.30);
+ rect(.045,.82,.91,.12,'284c53',.42);rect(.075,.861,.24,.036,'9bc9be',.65);
+ rect(.045,.09,.39,.69,'1e383d',.24);rect(.48,.09,.47,.69,'203e42',.28);
+ for(let i=0;i<5;i++){rect(.085,.66-i*.105,.05,.032,'6a9d88',.65);rect(.16,.66-i*.105,.15+(i%3)*.036,.023,'8ab3a6',.5);}
+ for(let i=0;i<4;i++){rect(.51,.19+i*.12,.38,.014,'456c68',.33);rect(.55+i*.077,.14,.013,.54,'456c68',.33);}
+ rect(.60,.36,.14,.022,'9bc6a2',.7);rect(.72,.36,.021,.18,'9bc6a2',.7);rect(.71,.52,.14,.022,'9bc6a2',.7);
+}
 function buildHideBuildings(){
  const types=[['GROCERY','647d56','d2b85e'],['PETROL STATION','456e70','e0b64d'],['HOSPITAL','b1b7b4','b94444']];
  for(const [name,wall,accent] of types){
@@ -210,7 +233,7 @@ function buildHideBuildings(){
   // Ground floor reception and three beds, with clear center corridor.
   function bed(x,y,z){b(x,y+.20,z,2.28,.12,.92,'798b90',5);for(let u of [-.9,.9])for(let v of [-.35,.35])b(x+u,y+.04,z+v,.075,.31,.075,'68797b',5);b(x,y+.32,z,2.22,.25,.88,'d7e2df',13);b(x+.64,y+.57,z,.55,.12,.75,'e8e9e0',13);b(x-.26,y+.56,z,1.45,.035,.84,'7aa5a5',13);for(let u of [-1.13,1.13])b(x+u,y+.16,z,.08,.67,.98,'7e969a',5);b(x+.96,y+.7,z+.67,.08,1.5,.08,'a9b5b3',5);b(x+.96,y+1.9,z+.67,.24,.35,.12,'d8e6d4',5);}
   for(let z of [-2.6,0,2.7]){bed(-4.0,.12,z);hit(-4,z,2.35,1.2);}
-  b(1.8,.12,-2.7,1.7,.95,1.0,'7c9393',13);model('monitor',1.8,1.08,-2.7,.55,.46,.32,PI);model('keyboard',1.8,1.08,-2.33,.43,.06,.20,PI);hit(1.8,-2.7,1.7,1.0);
+  b(1.8,.12,-2.7,1.7,.95,1.0,'7c9393',13);dispatchMonitor(X+1.8,1.08,Z-2.7,.55,.46,.32,0);model('keyboard',1.8,1.08,-2.33,.43,.06,.20,0);hit(1.8,-2.7,1.7,1.0);
   model('bench',1.7,.12,2.8,2.2,.73,.6);hit(1.7,2.8,2.2,.6);
   model('sink',-2.8,.12,3.7,.65,.9,.5,PI);b(-2.25,.12,.9,.6,1.85,.10,'98b8b8',13);b(-2.25,.12,-1.25,.6,1.85,.10,'98b8b8',13);
   // Stair opening at east side; physically stepped mesh and continuous walk elevation.
@@ -344,7 +367,7 @@ for(const side of [-1,1]){let k=side<0?'L':'R',x=side*.22;apart('arm'+k,[x,1.42,
 humanParts.push(...alienParts.splice(0));alienParts.push(...savedAlienParts);
 const humanBuffer=gl.createBuffer();let humanData=[];for(const p of humanParts){p.start=humanData.length/9;p.count=p.data.length/9;humanData=humanData.concat(p.data);delete p.data;}gl.bindBuffer(gl.ARRAY_BUFFER,humanBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(humanData),gl.STATIC_DRAW);humanData=null;
 const officers=[
- {x:sx-3.6,z:sz+.42,yaw:PI,phase:0,role:'dispatch',seated:true},
+ {x:sx-3.6,z:sz+.56,yaw:PI,phase:0,role:'dispatch',seated:true},
  {x:sx+1.9,z:sz-2.55,yaw:-PI/2,phase:2,role:'talk'},
  {x:sx+3.25,z:sz-2.55,yaw:PI/2,phase:4,role:'talk'},
  {x:sx-.8,z:sz-2.7,yaw:PI,phase:1,role:'patrol',moving:true,routeIndex:0,pause:0},
@@ -358,12 +381,12 @@ function stationLife(dt){if(!active||big||V20.cinematic){const sub=$('stationCha
  if(near&&speaking&&slot!==talkSlot){talkSlot=slot;if(sound&&story.stage==='investigate'&&window.speechSynthesis&&typeof SpeechSynthesisUtterance!=='undefined'&&!window.speechSynthesis.speaking){try{let u=new SpeechSynthesisUtterance(line);u.rate=.95;u.pitch=slot%2?.92:.76;u.volume=.22;window.speechSynthesis.speak(u);}catch(_){}}}
 }
 function humanDraw(vp,eye,dir,time){if(!officers.some(o=>!o.hidden&&Math.hypot(o.x-eye[0],o.z-eye[2])<85))return;gl.useProgram(apg);gl.bindBuffer(gl.ARRAY_BUFFER,humanBuffer);for(let i=0;i<3;i++){gl.enableVertexAttribArray(aa[i]);gl.vertexAttribPointer(aa[i],3,gl.FLOAT,false,36,i*12);}gl.uniformMatrix4fv(au.vp,false,vp);gl.uniform3fv(au.eye,eye);gl.uniform3fv(au.dir,dir);gl.uniform1f(au.flash,flash?1:0);gl.uniform1f(au.fog,fogSettings[fogLevel].density);gl.uniform1f(au.time,time);
- for(const o of officers){if(o.hidden||Math.hypot(o.x-eye[0],o.z-eye[2])>85)continue;const t=time+o.phase,root=mul(at(o.x,o.seated?-.41:o.moving?Math.abs(Math.sin(t*8))*.025:0,o.z),ay(o.yaw));
+ for(const o of officers){if(o.hidden||Math.hypot(o.x-eye[0],o.z-eye[2])>85)continue;const t=time+o.phase,root=mul(at(o.x,o.seated?-.42:o.moving?Math.abs(Math.sin(t*8))*.025:0,o.z),ay(o.yaw));
  for(const p of humanParts){let m=at(...p.pivot),side=p.name.endsWith('L')?0:PI,step=Math.sin(t*8+side);
  if(p.name.startsWith('leg'))m=mul(m,ax(o.seated?1.48:o.moving?step*.45:0));
  if(p.name.startsWith('shin')){let hip=[p.pivot[0],.90,0],swing=o.seated?1.48:o.moving?step*.45:0,bend=o.seated?-1.48:o.moving?-Math.max(0,-step)*.52:0;m=mul(mul(mul(at(...hip),ax(swing)),at(0,-.42,0)),ax(bend));}
  if(p.name==='head')m=mul(m,ay(Math.sin(t*.7)*.22+(o.talking?Math.sin(t*3)*.06:0)));
- if(p.name.startsWith('arm')){let arm=o.aim?1.4:o.seated?1.0+Math.sin(t*11+side)*.05:o.talking&&p.name.endsWith('R')?.65+Math.sin(t*4)*.30:o.moving?-step*.35:Math.sin(t*1.1)*.055;m=mul(m,ax(arm));if(o.talking)m=mul(m,az(Math.sin(t*3)*.13));}
+ if(p.name.startsWith('arm')){let arm=o.aim?1.4:o.seated?1.42+Math.sin(t*11+side)*.035:o.talking&&p.name.endsWith('R')?.65+Math.sin(t*4)*.30:o.moving?-step*.35:Math.sin(t*1.1)*.055;m=mul(m,ax(arm));if(o.talking)m=mul(m,az(Math.sin(t*3)*.13));}
  if(p.name==='torso')m=mul(m,az(Math.sin(t*1.3)*.009));gl.uniformMatrix4fv(au.model,false,mul(root,m));gl.drawArrays(gl.TRIANGLES,p.start,p.count);}}
  for(const i of aa)gl.disableVertexAttribArray(i);gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,buf);}
 const apg=gl.createProgram();gl.attachShader(apg,shader(gl.VERTEX_SHADER,`attribute vec3 p,n,c;uniform mat4 vp,model;varying vec3 w,N,C,L;void main(){vec4 q=model*vec4(p,1.);w=q.xyz;N=mat3(model)*n;C=c;L=p;gl_Position=vp*q;}`));gl.attachShader(apg,shader(gl.FRAGMENT_SHADER,`precision highp float;varying vec3 w,N,C,L;uniform vec3 eye,dir;uniform float flash,fog,time;float hash(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}void main(){vec3 ray=w-eye;float d=length(ray);ray/=max(d,.001);vec3 norm=normalize(N);float grain=noise(L*vec3(64.,25.,64.));float striation=noise(L*vec3(70.,9.,70.));float m=noise(L*16.);vec3 moon=normalize(vec3(-.45,.78,-.38));float diff=max(dot(norm,moon),0.);float cone=smoothstep(.86,.985,dot(ray,dir));float lamp=cone*exp(-d*.034)*flash;float lighting=max(dot(norm,-ray),0.);float spec=pow(max(dot(norm,normalize(moon-ray)),0.),35.)*.40;float shine=pow(lighting,30.)*lamp*.55;vec3 skin=C*(.66+.38*grain+.21*striation+.13*m);vec3 col=skin*(vec3(.31,.36,.43)+diff*vec3(.47,.50,.55)+lamp*(.25+1.8*lighting))+vec3(.46,.56,.61)*spec+vec3(.70,.74,.70)*shine;if(C.r>1.1)col+=vec3(1.5,.10,.025)*(0.85+.15*sin(time*2.));float f=1.-exp(-d*fog*.95);gl_FragColor=vec4(mix(col,vec3(.071,.101,.131),clamp(f,0.,.988)),1.);}`));gl.linkProgram(apg);if(!gl.getProgramParameter(apg,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(apg));const abuf=gl.createBuffer();let adata=[];for(let part of alienParts){part.start=adata.length/9;part.count=part.data.length/9;adata=adata.concat(part.data);delete part.data}const alienVertices=adata.length/9;gl.bindBuffer(gl.ARRAY_BUFFER,abuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(adata),gl.STATIC_DRAW);adata=null;const aa=['p','n','c'].map(v=>gl.getAttribLocation(apg,v)),au={};for(let v of ['vp','model','eye','dir','flash','fog','time'])au[v]=gl.getUniformLocation(apg,v);
