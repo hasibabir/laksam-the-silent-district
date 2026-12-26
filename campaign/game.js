@@ -198,7 +198,7 @@ function buildHideBuildings(){
  for(let x of [-4.5,4.5]){b(x,1,-4.67,1.8,1.4,.10,'263d43',5);b(x,1.65,-4.74,1.84,.07,.12,'d7d6bd',5);b(x,1,-4.74,.07,1.4,.12,'d7d6bd',5);}
  for(let x of [-3,3])for(let z of [-2,2])b(x,3.14,z,1.5,.07,.18,'d5e5dc',0,.85);
  if(name==='GROCERY'){
-  for(let x of [-4.6,4.6])for(let z of [-1.6,1.1]){model('shelf',x,.12,z,1.25,2,2.2,x<0?PI/2:-PI/2);hit(x,z,1.25,2.2);}
+  for(let x of [-4.6,4.6])for(let z of [-1.6,1.1]){model('shelf',x,.12,z,2.2,2,1.25,x<0?PI/2:-PI/2);hit(x,z,1.25,2.2);}
   model('freezers',-3,.12,3.65,3.6,2.2,.9,PI);hit(-3,3.65,3.6,.9);
   model('fruit',-2.1,.12,.2,1.35,1.15,1.55,0);hit(-2.1,.2,1.35,1.55);
   model('bread',2.15,.12,.6,1.4,1.4,1.45,PI);hit(2.15,.6,1.4,1.45);
@@ -217,7 +217,7 @@ function buildHideBuildings(){
   b(-1.32,3.34,0,9.36,.16,9,'bfc6bd',11);b(4.68,3.34,3.55,2.64,.16,1.9,'bfc6bd',11);
   for(let i=0;i<16;i++){let z=-3.25+(i+.5)*5.9/16;b(4.68,.12,z,2.2,(i+1)*3.38/16,5.9/16+.012,'a2ada8',11);}
   for(let i=0;i<8;i++){let z=-3.1+i*.8,y=.25+(z+3.25)/5.9*3.38;b(3.53,y,z,.07,.95,.07,'7c9190',5);b(5.83,y,z,.07,.95,.07,'7c9190',5);}
-  b(3.30,3.5,-.5,.10,.88,6.0,'819694',5);b(3.30,4.35,-.5,.15,.10,6,'bcc8c1',5);
+  missionSign('UPSTAIRS',X+4.65,2.25,Z-3.33,2.1);b(3.30,3.5,-.5,.10,.88,6.0,'819694',5);b(3.30,4.35,-.5,.15,.10,6,'bcc8c1',5);
   for(let z of [-2.8,0,2.7]){bed(-4,3.51,z);upperColl.push({x:X-4,z:Z+z,w:1.22,d:.62});}
   bed(.9,3.51,2.8);upperColl.push({x:X+.9,z:Z+2.8,w:1.22,d:.62});
   model('cabinet',-1.0,3.51,-3.7,1.8,1.8,.55,PI);upperColl.push({x:X-1,z:Z-3.7,w:1,d:.35});
@@ -231,8 +231,8 @@ function buildHideBuildings(){
   b(0,.015,-7.3,12,.12,5.5,'777f7d',11);b(0,3.12,-7.0,12,.28,5.1,accent);b(0,3.40,-7.0,12.1,.15,5.2,'3e6267',5);
   for(let x of [-4,4]){b(x,0,-7.0,.26,3.12,.26,wall,5);b(x,0,-7.0,.9,1.5,.7,'b4b9ad',5);b(x,.18,-7.0,.95,.55,.72,accent,5);b(x,1.06,-7.39,.52,.28,.035,'203c40',0,.5);b(x+.52,.65,-7.1,.08,.75,.08,'252d2b',5);hit(x,-7,.9,.8);}
   b(-3.7,.12,2.8,2.7,.95,1.05,'616963',13);model('register',-3.5,1.07,2.8,.48,.35,.4,PI);hit(-3.7,2.8,2.7,1.05);
-  model('freezers',4.7,.12,1.8,1.05,2.1,2.4,-PI/2);hit(4.7,1.8,1.05,2.4);
-  model('shelf',-4.65,.12,-.8,1.05,1.9,2.4,PI/2);hit(-4.65,-.8,1.05,2.4);
+  model('freezers',4.7,.12,1.8,2.4,2.1,1.05,-PI/2);hit(4.7,1.8,1.05,2.4);
+  model('shelf',-4.65,.12,-.8,2.4,1.9,1.05,PI/2);hit(-4.65,-.8,1.05,2.4);
   for(let x of [-1.2,.0,1.2]){b(x,.12,3.65,.6,.78,.6,'73744e',5);b(x,.9,3.65,.35,.08,.35,'d8ab62',5);hit(x,3.65,.6,.6);}
   model('radio',-4.1,1.07,2.85,.38,.25,.26);model('bench',3.8,.12,-2.7,1.5,.73,.65);hit(3.8,-2.7,1.5,.65);
  }
@@ -269,7 +269,7 @@ void main(){
  vec3 moonDir=normalize(vec3(-.45,.78,-.38));float moon=max(dot(n,moonDir),0.);
  float power=.91+.09*sin(t*.51+grid*17.);power*=mix(.56,1.,smoothstep(-.99,-.94,sin(t*1.2+grid*30.)));
  vec3 lamp=mat>=16.?vec3(.1)*uPower:vLight*power*uPower;float groundShade=mat>=16.?1.:mix(.78,1.,smoothstep(.05,1.8,vPos.y));
- vec3 illum=(vec3(.13,.17,.235)+moon*vec3(.25,.30,.39))*groundShade+lamp*1.65+uPower*vec3(.10,.11,.125);float st=length(vPos.xz-uStation.xz);if(st<7.0&&vPos.y<3.4)illum+=vec3(.40,.48,.45)*uPower*max(0.,1.-st/8.);float fire=length(vPos-uCrash);illum+=vec3(1.,.32,.07)*exp(-fire*.25)*(.85+.15*sin(t*12.));
+ vec3 illum=(vec3(.13,.17,.235)+moon*vec3(.25,.30,.39))*groundShade+lamp*1.65+uPower*vec3(.10,.11,.125);float st=length(vPos.xz-uStation.xz);if(st<7.0&&vPos.y<3.4)illum+=vec3(.40,.48,.45)*(0.23+.77*uPower)*max(0.,1.-st/8.);vec2 md=abs(vPos.xz-vec2(480.,218.4)),pd=abs(vPos.xz-vec2(403.2,273.6)),hd=abs(vPos.xz-vec2(292.8,292.8));if(md.x<6.1&&md.y<4.55&&vPos.y<3.5)illum+=vec3(.26,.29,.22);if(pd.x<6.1&&pd.y<4.55&&vPos.y<3.5)illum+=vec3(.21,.25,.24);if(hd.x<6.1&&hd.y<4.55&&vPos.y<6.6)illum+=vec3(.28,.34,.33);float fire=length(vPos-uCrash);illum+=vec3(1.,.32,.07)*exp(-fire*.25)*(.85+.15*sin(t*12.));
  vec3 carF=vec3(sin(uVehicleLight.z),0.,-cos(uVehicleLight.z));vec3 carR=vec3(cos(uVehicleLight.z),0.,sin(uVehicleLight.z));vec3 beamCol=vec3(0.);for(int side=0;side<2;side++){float ss=float(side)*2.-1.;vec3 lightPos=vec3(uVehicleLight.x,.84,uVehicleLight.y)+carF*2.08+carR*ss*.59;vec3 delta=vPos-lightPos;float len=length(delta);vec3 r=delta/max(.001,len);float c=smoothstep(.79,.975,dot(r,normalize(carF+vec3(0.,-.075,0.))));beamCol+=vec3(1.,.91,.74)*c*exp(-len*.044)*max(.16,dot(n,-r))*1.58*uVehicleLight.w;}illum+=beamCol;float cone=smoothstep(.86,.985,dot(ray,uDir));float falloff=exp(-dist*.034);float flash=cone*max(.12,dot(n,-ray))*falloff*2.4*uFlash;
  float em=max(0.,vEmit);if(vEmit>1.6&&vEmit<2.5)em=.12+2.3*step(0.,sin(t*9.));else if(vEmit>2.5)em=.12+2.3*step(0.,-sin(t*9.));else if(vEmit>1.)em*=power;if(vEmit>1.)em*=uPower;
  vec3 albedo=vCol; if(uAssets>.5){float base=mat==1.? .43:mat==3.? .41:mat==6.? .40:mat==7.? .50:mat==8.? .47:mat==9.? .39:mat==13.? .48:.66; vec3 factor=tex/max(base,.1);albedo=mat>=16.?tex:vCol*clamp(factor,.35,1.55);if(mat==8.)albedo=mix(albedo,tex*.84,.65);if(mat==13.)albedo=mix(albedo,tex*.7,.32);}
@@ -352,7 +352,7 @@ const officers=[
 ];
 let stationClock=0,talkSlot=-1;
 const stationDialogues=[['Control should have the latest satellite feed.','I will check the perimeter report.'],['Keep the radio channel clear.','Understood. Unit One is heading out.'],['Any updates from the pond?','Nothing confirmed yet. Stay alert.'],['Check the emergency supplies.','Already done. Keep the entrance clear.']];
-function stationLife(dt){if(!active||big||V20.cinematic)return;stationClock+=dt;const walker=officers.find(o=>o.role==='patrol'),route=[[-.8,-2.7],[-.8,1.7],[.8,1.7],[.8,-2.7]];if(walker){if(walker.pause>0){walker.pause-=dt;walker.moving=false;}else{let p=route[walker.routeIndex],dx=sx+p[0]-walker.x,dz=sz+p[1]-walker.z,d=Math.hypot(dx,dz);if(d<.12){walker.routeIndex=(walker.routeIndex+1)%route.length;walker.pause=1.2;walker.moving=false;}else{let v=Math.min(d,dt*1.10),nx=walker.x+dx/d*v,nz=walker.z+dz/d*v;if(!blocked(nx,nz)){walker.x=nx;walker.z=nz;walker.yaw=Math.atan2(-dx,-dz);walker.moving=true;}else{walker.routeIndex=(walker.routeIndex+1)%route.length;walker.pause=.8;}}}}
+function stationLife(dt){if(!active||big||V20.cinematic){const sub=$('stationChatter');if(sub)sub.style.opacity='0';return;}stationClock+=dt;const walker=officers.find(o=>o.role==='patrol'),route=[[-.8,-2.7],[-.8,1.7],[.8,1.7],[.8,-2.7]];if(walker){if(walker.pause>0){walker.pause-=dt;walker.moving=false;}else{let p=route[walker.routeIndex],dx=sx+p[0]-walker.x,dz=sz+p[1]-walker.z,d=Math.hypot(dx,dz);if(d<.12){walker.routeIndex=(walker.routeIndex+1)%route.length;walker.pause=1.2;walker.moving=false;}else{let v=Math.min(d,dt*1.10),nx=walker.x+dx/d*v,nz=walker.z+dz/d*v;if(!blocked(nx,nz)){walker.x=nx;walker.z=nz;walker.yaw=Math.atan2(-dx,-dz);walker.moving=true;}else{walker.routeIndex=(walker.routeIndex+1)%route.length;walker.pause=.8;}}}}
  const near=Math.hypot(player.x-sx,player.z-sz)<7,slot=Math.floor(stationClock/5),line=stationDialogues[Math.floor(slot/2)%stationDialogues.length][slot%2];const speaking=stationClock%5<3.6;for(let i=1;i<=2;i++)officers[i].talking=near&&speaking&&slot%2===i-1;
  const sub=$('stationChatter');if(sub){sub.textContent=near&&speaking?'OFFICER '+(slot%2+2)+' / '+line:'';sub.style.opacity=near&&speaking?'1':'0';}
  if(near&&speaking&&slot!==talkSlot){talkSlot=slot;if(sound&&story.stage==='investigate'&&window.speechSynthesis&&typeof SpeechSynthesisUtterance!=='undefined'&&!window.speechSynthesis.speaking){try{let u=new SpeechSynthesisUtterance(line);u.rate=.95;u.pitch=slot%2?.92:.76;u.volume=.22;window.speechSynthesis.speak(u);}catch(_){}}}
