@@ -6,7 +6,7 @@ const V12=(()=>{
  const buttons=['enterCar','ignition','headlamps','sirenBtn','cameraBtn','brakeBtn'];
  const point=(x,z,yaw,u,v)=>[x+Math.cos(yaw)*u-Math.sin(yaw)*v,z+Math.sin(yaw)*u+Math.cos(yaw)*v];
  function clearPose(x,z,yaw){
-   for(const u of [-.92,0,.92])for(const v of [-2.12,-1.06,0,1.06,2.12]){const p=point(x,z,yaw,u,v);if(blocked(...p))return false;}
+   for(const u of [-.82,0,.82])for(const v of [-1.99,-1.0,0,1.0,1.99]){const p=point(x,z,yaw,u,v);if(blocked(...p))return false;}
    return true;
  }
  function contains(x,z,pad=0){if(!available)return false;let dx=x-car.x,dz=z-car.z,c=Math.cos(car.yaw),s=Math.sin(car.yaw);return Math.abs(dx*c+dz*s)<.96+pad&&Math.abs(-dx*s+dz*c)<2.18+pad;}
@@ -26,7 +26,7 @@ const V12=(()=>{
    return (d<38&&f>.48&&clearLine(alien.x,alien.z,player.x,player.z))||(alien.lastSeen&&Math.hypot(alien.lastSeen[0]-player.x,alien.lastSeen[1]-player.z)<3&&alien.lost<2);
  }
  function interact(){
-   if(!active||big||story.dead||!available)return;
+   if(!active||big||story.dead||!available||floorY>1.0)return;
    if(car.inside){if(Math.abs(car.speed)>.45){tell('Stop the vehicle before exiting');return;}
      let out=exitPoints(car.x,car.z,car.yaw).find(p=>!walkBlocked(...p)&&clearLine(car.x,car.z,...p)&&(!alien.enabled||Math.hypot(p[0]-alien.x,p[1]-alien.z)>1.15));
      if(!out){tell('Exit obstructed');return;}
@@ -55,6 +55,9 @@ const V12=(()=>{
      let yaw=car.yaw+car.speed/2.65*Math.tan(car.steer)*h, mid=(car.yaw+yaw)*.5;
      let x=car.x+Math.sin(mid)*car.speed*h,z=car.z-Math.cos(mid)*car.speed*h;
      if(clearPose(x,z,yaw)){car.x=x;car.z=z;car.yaw=wrap(yaw);car.spin=wrap(car.spin+car.speed*h/.39);}
+     else if(clearPose(x,z,car.yaw)){car.x=x;car.z=z;car.speed*=.88;}
+     else if(clearPose(x,car.z,car.yaw)&&Math.abs(x-car.x)>.001){car.x=x;car.speed*=.72;}
+     else if(clearPose(car.x,z,car.yaw)&&Math.abs(z-car.z)>.001){car.z=z;car.speed*=.72;}
      else if(Math.abs(car.speed)>.04){if(car.impact<=0&&Math.abs(old)>.9){tell('Obstruction');impactSound(Math.abs(old));car.impact=.65;}car.speed=0;}
      car.roll=mix(car.roll,-car.steer*car.speed*.011,h*5);car.lean=mix(car.lean,clamp((old-car.speed)*.09,-.05,.05),h*6);car.impact=Math.max(0,car.impact-h);
    }
